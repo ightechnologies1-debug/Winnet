@@ -457,6 +457,7 @@ declare
   cur        text;
   counts     jsonb := '{}'::jsonb;
   cnt        int;
+  pick       int;
   taken_keys text[] := '{}';
   owned      int;
   prov       jsonb;
@@ -509,12 +510,13 @@ begin
     if jsonb_typeof(item -> 'numbers') = 'array' and jsonb_array_length(item -> 'numbers') > 0 then
       nums := array(select (x)::int from jsonb_array_elements_text(item -> 'numbers') as x);
     elsif lot.mode = 'raffle' then
-      select n into cnt from generate_series(lot.number_min, lot.number_max) n
+      pick := null;
+      select n into pick from generate_series(lot.number_min, lot.number_max) n
        where not n = any (public.get_taken_numbers(lot.id))
          and not (lot.id::text || ':' || n::text) = any (taken_keys)
        order by gen_random_bytes(8) limit 1;
-      if cnt is null then raise exception '"%" is sold out', lot.title using errcode = 'P0001'; end if;
-      nums := array[cnt];
+      if pick is null then raise exception '"%" is sold out', lot.title using errcode = 'P0001'; end if;
+      nums := array[pick];
       qp := true;
     else
       nums := public.derive_numbers(public.random_hex(32), lot.pick_count, lot.number_min, lot.number_max);
