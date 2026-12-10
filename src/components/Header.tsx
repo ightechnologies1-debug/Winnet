@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { getViewer } from '@/lib/auth';
 import { getSettings } from '@/lib/data';
 import { Logo } from '@/components/Logo';
