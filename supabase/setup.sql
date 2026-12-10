@@ -2868,21 +2868,21 @@ insert into public.lottery_categories (slug, name, description, icon, sort_order
 
 -- Prizes --------------------------------------------------------------
 insert into public.prizes (slug, category_id, name, kind, brand, description, value, image_url) values
-  ('cash-1000',       (select id from public.lottery_categories where slug='cash'), '$1,000 Cash',      'cash', null, 'Cash prize paid after verification.', 1000, '/prizes/cash.svg'),
-  ('cash-10000',      (select id from public.lottery_categories where slug='cash'), '$10,000 Cash',     'cash', null, 'Cash prize paid after verification.', 10000, '/prizes/cash.svg'),
-  ('cash-100000',     (select id from public.lottery_categories where slug='cash'), '$100,000 Cash',    'cash', null, 'Cash prize paid after verification.', 100000, '/prizes/cash.svg'),
-  ('mega-jackpot',    (select id from public.lottery_categories where slug='cash'), 'Mega Jackpot',     'cash', null, 'Growing jackpot. Rolls over when not won.', 1000000, '/prizes/jackpot.svg'),
-  ('toyota-land-cruiser', (select id from public.lottery_categories where slug='cars'), 'Toyota Land Cruiser', 'car', 'Toyota', 'Brand-new SUV, delivered and registered.', 85000, '/prizes/car.svg'),
-  ('tesla-model-3',   (select id from public.lottery_categories where slug='cars'), 'Tesla Model 3',    'car', 'Tesla', 'All-electric sedan.', 42000, '/prizes/car.svg'),
-  ('mercedes-c-class',(select id from public.lottery_categories where slug='cars'), 'Mercedes-Benz C-Class', 'car', 'Mercedes-Benz', 'Luxury sedan.', 48000, '/prizes/car.svg'),
-  ('city-apartment',  (select id from public.lottery_categories where slug='houses'), 'Two-Bedroom City Apartment', 'house', null, 'Modern apartment, transfer fees covered.', 180000, '/prizes/house.svg'),
-  ('luxury-villa',    (select id from public.lottery_categories where slug='houses'), 'Luxury Villa', 'house', null, 'Four-bedroom villa with pool.', 650000, '/prizes/house.svg'),
-  ('iphone-pro',      (select id from public.lottery_categories where slug='technology'), 'iPhone Pro (256 GB)', 'phone', 'Apple', 'Latest generation iPhone Pro.', 1199, '/prizes/phone.svg'),
-  ('galaxy-ultra',    (select id from public.lottery_categories where slug='technology'), 'Samsung Galaxy Ultra', 'phone', 'Samsung', 'Flagship Galaxy smartphone.', 1299, '/prizes/phone.svg'),
-  ('macbook-pro',     (select id from public.lottery_categories where slug='technology'), 'MacBook Pro 14"', 'electronics', 'Apple', 'Professional laptop.', 1999, '/prizes/laptop.svg'),
-  ('playstation-5',   (select id from public.lottery_categories where slug='technology'), 'PlayStation 5', 'electronics', 'Sony', 'Console with two controllers.', 499, '/prizes/console.svg'),
-  ('smart-tv-65',     (select id from public.lottery_categories where slug='technology'), '65" 4K Smart TV', 'electronics', null, 'Ultra HD smart television.', 899, '/prizes/tv.svg'),
-  ('motorcycle',      (select id from public.lottery_categories where slug='technology'), 'Sport Motorcycle', 'product', null, 'Road-legal sport motorcycle.', 9500, '/prizes/motorcycle.svg');
+  ('cash-1000',       (select id from public.lottery_categories where slug='cash'), '$1,000 Cash',      'cash', null, 'Cash prize paid after verification.', 1000, 'https://images.unsplash.com/photo-1515548212260-ac87067b15ab?auto=format&fit=crop&w=1200&q=80'),
+  ('cash-10000',      (select id from public.lottery_categories where slug='cash'), '$10,000 Cash',     'cash', null, 'Cash prize paid after verification.', 10000, 'https://images.unsplash.com/photo-1515548212260-ac87067b15ab?auto=format&fit=crop&w=1200&q=80'),
+  ('cash-100000',     (select id from public.lottery_categories where slug='cash'), '$100,000 Cash',    'cash', null, 'Cash prize paid after verification.', 100000, 'https://images.unsplash.com/photo-1515548212260-ac87067b15ab?auto=format&fit=crop&w=1200&q=80'),
+  ('mega-jackpot',    (select id from public.lottery_categories where slug='cash'), 'Mega Jackpot',     'cash', null, 'Growing jackpot. Rolls over when not won.', 1000000, 'https://images.unsplash.com/photo-1771736006753-d911e5115a56?auto=format&fit=crop&w=1200&q=80'),
+  ('toyota-land-cruiser', (select id from public.lottery_categories where slug='cars'), 'Toyota Land Cruiser', 'car', 'Toyota', 'Brand-new SUV, delivered and registered.', 85000, 'https://images.unsplash.com/photo-1709620435533-56483034bdd4?auto=format&fit=crop&w=1200&q=80'),
+  ('tesla-model-3',   (select id from public.lottery_categories where slug='cars'), 'Tesla Model 3',    'car', 'Tesla', 'All-electric sedan.', 42000, 'https://images.unsplash.com/photo-1648866892016-f193eced1032?auto=format&fit=crop&w=1200&q=80'),
+  ('mercedes-c-class',(select id from public.lottery_categories where slug='cars'), 'Mercedes-Benz C-Class', 'car', 'Mercedes-Benz', 'Luxury sedan.', 48000, 'https://images.unsplash.com/photo-1591230735569-17010e8d0270?auto=format&fit=crop&w=1200&q=80'),
+  ('city-apartment',  (select id from public.lottery_categories where slug='houses'), 'Two-Bedroom City Apartment', 'house', null, 'Modern apartment, transfer fees covered.', 180000, 'https://images.unsplash.com/photo-1766321258844-6541b34b2940?auto=format&fit=crop&w=1200&q=80'),
+  ('luxury-villa',    (select id from public.lottery_categories where slug='houses'), 'Luxury Villa', 'house', null, 'Four-bedroom villa with pool.', 650000, 'https://images.unsplash.com/photo-1721222204126-e7042f2893b1?auto=format&fit=crop&w=1200&q=80'),
+  ('iphone-pro',      (select id from public.lottery_categories where slug='technology'), 'iPhone Pro (256 GB)', 'phone', 'Apple', 'Latest generation iPhone Pro.', 1199, 'https://images.unsplash.com/photo-1739617357263-634f94806fbe?auto=format&fit=crop&w=1200&q=80'),
+  ('galaxy-ultra',    (select id from public.lottery_categories where slug='technology'), 'Samsung Galaxy Ultra', 'phone', 'Samsung', 'Flagship Galaxy smartphone.', 1299, 'https://images.unsplash.com/photo-1738830256741-5bc3d0d1571c?auto=format&fit=crop&w=1200&q=80'),
+  ('macbook-pro',     (select id from public.lottery_categories where slug='technology'), 'MacBook Pro 14"', 'electronics', 'Apple', 'Professional laptop.', 1999, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80'),
+  ('playstation-5',   (select id from public.lottery_categories where slug='technology'), 'PlayStation 5', 'electronics', 'Sony', 'Console with two controllers.', 499, 'https://images.unsplash.com/photo-1752262526779-bd65a9b83c25?auto=format&fit=crop&w=1200&q=80'),
+  ('smart-tv-65',     (select id from public.lottery_categories where slug='technology'), '65" 4K Smart TV', 'electronics', null, 'Ultra HD smart television.', 899, 'https://images.unsplash.com/photo-1580504789180-064267820493?auto=format&fit=crop&w=1200&q=80'),
+  ('motorcycle',      (select id from public.lottery_categories where slug='technology'), 'Sport Motorcycle', 'product', null, 'Road-legal sport motorcycle.', 9500, 'https://images.unsplash.com/photo-1767275090329-331c0ffb1005?auto=format&fit=crop&w=1200&q=80');
 
 -- Payment providers (only the demo provider is enabled) --------------
 insert into public.payment_providers (key, name, kind, is_enabled, gaming_approved, sort_order) values
@@ -2901,7 +2901,7 @@ values
   ('mega-jackpot', 'Winnet Mega Jackpot', 'Match 6 numbers to win the jackpot',
    'Pick 6 numbers from 1 to 49. Match all six to win the jackpot. Lower tiers pay fixed prizes.',
    (select id from public.lottery_categories where slug='cash'), (select id from public.prizes where slug='mega-jackpot'),
-   '/prizes/jackpot.svg', 'pick', 1, 49, 6, 5, null, 50, 'weekly', true, true, 1000000, 1000000, 50, 1,
+   'https://images.unsplash.com/photo-1771736006753-d911e5115a56?auto=format&fit=crop&w=1200&q=80', 'pick', 1, 49, 6, 5, null, 50, 'weekly', true, true, 1000000, 1000000, 50, 1,
    '[{"tier":1,"matches":6,"label":"Jackpot","share_pct":100},
      {"tier":2,"matches":5,"label":"Match 5","prize_amount":5000},
      {"tier":3,"matches":4,"label":"Match 4","prize_amount":100},
@@ -2912,7 +2912,7 @@ values
   ('daily-cash-1000', 'Daily $1,000 Cash', 'A new draw every day',
    'Pick 5 numbers from 1 to 36. Match all five to win $1,000.',
    (select id from public.lottery_categories where slug='special'), (select id from public.prizes where slug='cash-1000'),
-   '/prizes/cash.svg', 'pick', 1, 36, 5, 1, null, 20, 'daily', true, false, 0, 0, 0, 1,
+   'https://images.unsplash.com/photo-1515548212260-ac87067b15ab?auto=format&fit=crop&w=1200&q=80', 'pick', 1, 36, 5, 1, null, 20, 'daily', true, false, 0, 0, 0, 1,
    '[{"tier":1,"matches":5,"label":"Match 5","prize_amount":1000},{"tier":2,"matches":4,"label":"Match 4","prize_amount":20}]',
    now() + interval '20 hours', 'published',
    'Choose 5 different numbers from 1–36. Prize per winning ticket as listed; draws run daily.', 2),
@@ -2920,42 +2920,42 @@ values
   ('win-toyota-land-cruiser', 'Win a Toyota Land Cruiser', 'Only 2,000 tickets — pick your number',
    'Raffle draw: choose any available ticket number from 1 to 2,000. One winner is drawn.',
    (select id from public.lottery_categories where slug='cars'), (select id from public.prizes where slug='toyota-land-cruiser'),
-   '/prizes/car.svg', 'raffle', 1, 2000, 1, 25, 2000, 25, 'once', true, false, 0, 0, 0, 1, '[]',
+   'https://images.unsplash.com/photo-1709620435533-56483034bdd4?auto=format&fit=crop&w=1200&q=80', 'raffle', 1, 2000, 1, 25, 2000, 25, 'once', true, false, 0, 0, 0, 1, '[]',
    now() + interval '12 days', 'published',
    'Each ticket number can be sold only once. One winning ticket is selected from all tickets sold using the committed seed.', 3),
 
   ('win-tesla-model-3', 'Win a Tesla Model 3', '1,500 tickets available',
    'Raffle draw for a brand-new Tesla Model 3.',
    (select id from public.lottery_categories where slug='cars'), (select id from public.prizes where slug='tesla-model-3'),
-   '/prizes/car.svg', 'raffle', 1, 1500, 1, 15, 1500, 25, 'once', false, false, 0, 0, 0, 1, '[]',
+   'https://images.unsplash.com/photo-1648866892016-f193eced1032?auto=format&fit=crop&w=1200&q=80', 'raffle', 1, 1500, 1, 15, 1500, 25, 'once', false, false, 0, 0, 0, 1, '[]',
    now() + interval '18 days', 'published',
    'Each ticket number can be sold only once. One winner is selected from all tickets sold.', 4),
 
   ('win-city-apartment', 'Win a City Apartment', 'Own your home',
    'Raffle draw for a modern two-bedroom apartment.',
    (select id from public.lottery_categories where slug='houses'), (select id from public.prizes where slug='city-apartment'),
-   '/prizes/house.svg', 'raffle', 1, 10000, 1, 20, 10000, 50, 'once', true, false, 0, 0, 0, 1, '[]',
+   'https://images.unsplash.com/photo-1766321258844-6541b34b2940?auto=format&fit=crop&w=1200&q=80', 'raffle', 1, 10000, 1, 20, 10000, 50, 'once', true, false, 0, 0, 0, 1, '[]',
    now() + interval '30 days', 'published',
    'Each ticket number can be sold only once. One winner is selected from all tickets sold.', 5),
 
   ('win-iphone-pro', 'Win an iPhone Pro', 'Weekly smartphone draw',
    'Raffle draw for the latest iPhone Pro.',
    (select id from public.lottery_categories where slug='technology'), (select id from public.prizes where slug='iphone-pro'),
-   '/prizes/phone.svg', 'raffle', 1, 500, 1, 2, 500, 20, 'weekly', true, false, 0, 0, 0, 1, '[]',
+   'https://images.unsplash.com/photo-1739617357263-634f94806fbe?auto=format&fit=crop&w=1200&q=80', 'raffle', 1, 500, 1, 2, 500, 20, 'weekly', true, false, 0, 0, 0, 1, '[]',
    now() + interval '4 days', 'published',
    'Each ticket number can be sold only once per draw. One winner per weekly draw.', 6),
 
   ('win-macbook-pro', 'Win a MacBook Pro', 'For creators and pros',
    'Raffle draw for a MacBook Pro 14".',
    (select id from public.lottery_categories where slug='technology'), (select id from public.prizes where slug='macbook-pro'),
-   '/prizes/laptop.svg', 'raffle', 1, 800, 1, 3, 800, 20, 'once', false, false, 0, 0, 0, 1, '[]',
+   'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80', 'raffle', 1, 800, 1, 3, 800, 20, 'once', false, false, 0, 0, 0, 1, '[]',
    now() + interval '9 days', 'published',
    'Each ticket number can be sold only once. One winner is selected from all tickets sold.', 7),
 
   ('daily-lucky-draw', 'Daily Lucky Draw (Free)', 'One free entry per day',
    'Free promotional draw. No purchase necessary. One entry per player per draw.',
    (select id from public.lottery_categories where slug='special'), (select id from public.prizes where slug='playstation-5'),
-   '/prizes/console.svg', 'pick', 1, 20, 3, 0, null, 1, 'daily', false, false, 0, 0, 0, 1,
+   'https://images.unsplash.com/photo-1752262526779-bd65a9b83c25?auto=format&fit=crop&w=1200&q=80', 'pick', 1, 20, 3, 0, null, 1, 'daily', false, false, 0, 0, 0, 1,
    '[{"tier":1,"matches":3,"label":"Match 3"}]',
    now() + interval '22 hours', 'published',
    'Free entry, limited to one per player per draw. Match all 3 numbers to win.', 8);
@@ -2966,11 +2966,11 @@ insert into public.competitions
    min_bid, max_bid, bid_increment, max_bids_per_user, opens_at, closes_at, status, rules, is_featured)
 values
   ('iphone-lowest-unique', 'iPhone Pro — Lowest Unique Bid', 'Place up to 5 bids. The lowest amount bid by exactly one person wins.',
-   'lowest_unique', (select id from public.prizes where slug='iphone-pro'), 'iPhone Pro (256 GB)', '/prizes/phone.svg', 1199, 0,
+   'lowest_unique', (select id from public.prizes where slug='iphone-pro'), 'iPhone Pro (256 GB)', 'https://images.unsplash.com/photo-1739617357263-634f94806fbe?auto=format&fit=crop&w=1200&q=80', 1199, 0,
    0.01, 50.00, 0.01, 5, now() - interval '1 hour', now() + interval '7 days', 'open',
    'Lowest unique bid wins: the winning bid is the lowest amount submitted by exactly one participant. Bids are private until settlement. Each participant may place up to 5 different bids between 0.01 and 50.00 in steps of 0.01. If no amount is unique, no winner is declared.', true),
   ('smart-tv-prize-draw', '65" Smart TV Prize Competition', 'Every bid is one entry; one entry is selected at random.',
-   'fixed_price', (select id from public.prizes where slug='smart-tv-65'), '65" 4K Smart TV', '/prizes/tv.svg', 899, 0,
+   'fixed_price', (select id from public.prizes where slug='smart-tv-65'), '65" 4K Smart TV', 'https://images.unsplash.com/photo-1580504789180-064267820493?auto=format&fit=crop&w=1200&q=80', 899, 0,
    1.00, 1.00, 1.00, 1, now() - interval '1 hour', now() + interval '10 days', 'open',
    'Fixed-price prize competition: each player may enter once. After the deadline one entry is chosen using the seed committed when the competition opened combined with the hash of all entries.', false);
 
@@ -3046,3 +3046,4 @@ insert into public.banners (title, subtitle, href, cta_label, placement, sort_or
 
 insert into public.announcements (title, body, href, level) values
   ('Demo mode', 'Winnet is running in demo mode: purchases, tickets and results are simulated and have no monetary value.', '/responsible-play', 'warning');
+
