@@ -20,7 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: s.seo.keywords,
     openGraph: { type: 'website', siteName: s.site_name, title, description, images: s.seo.og_image ? [s.seo.og_image] : ['/opengraph-image'] },
     twitter: { card: 'summary_large_image', title, description },
-    alternates: { canonical: '/' },
   };
 }
 
