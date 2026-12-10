@@ -23,7 +23,7 @@
 2. Environment variables (Production + Preview), from `.env.example`:
    `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
    `CRON_SECRET`, `REAL_MONEY_ENABLED=false`, optional `RESEND_API_KEY`, `EMAIL_FROM`, Twilio, provider keys.
-3. `vercel.json` schedules `/api/cron` every 15 minutes (Vercel sends `Authorization: Bearer $CRON_SECRET`).
+3. `vercel.json` schedules `/api/cron` once a day (the Hobby plan limit; on Pro change it to `*/15 * * * *`). Vercel sends `Authorization: Bearer $CRON_SECRET`.
 4. Add the domain `winnet.com`, enforce HTTPS. Geo headers (`x-vercel-ip-country`) power country restrictions.
 5. Payment webhooks (only when licensed): `https://winnet.com/api/payments/webhook/stripe`, `…/flutterwave`.
 
