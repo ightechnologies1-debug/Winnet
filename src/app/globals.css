@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   WINNET tokens
+   Light: paper white, cool mist, navy ink, brass gold.
+   Dark:  near-black night, navy surfaces, charcoal cards, warm gold.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: 255 255 255;
+  --surface: 246 247 249;
+  --card: 255 255 255;
+  --ink: 14 26 53;
+  --muted: 92 104 128;
+  --line: 227 230 236;
+  --gold: 201 162 39;
+  --gold-deep: 150 117 18;   /* gold dark enough for text on white */
+  --gold-soft: 250 243 220;
+  --dot: 14 26 53;
+  --dot-alpha: 0.11;
+  --shadow: 14 26 53;
+  --success: 22 128 84;
+  --danger: 190 40 50;
+  color-scheme: light;
+}
+.dark {
+  --bg: 4 6 11;
+  --surface: 10 17 34;
+  --card: 21 24 31;
+  --ink: 244 246 250;
+  --muted: 150 160 180;
+  --line: 36 42 56;
+  --gold: 216 178 74;
+  --gold-deep: 226 192 96;
+  --gold-soft: 40 34 16;
+  --dot: 200 206 220;
+  --dot-alpha: 0.10;
+  --shadow: 0 0 0;
+  --success: 72 200 140;
+  --danger: 240 100 110;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'tnum' 0;
+    overflow-x: hidden;
+  }
+  html.theme-ready body, html.theme-ready .theme-fade { transition: background-color .35s ease, color .35s ease, border-color .35s ease; }
+  :focus-visible { outline: 2px solid rgb(var(--gold)); outline-offset: 2px; border-radius: 6px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: rgb(var(--gold) / .35); }
+}
+
+@layer components {
+  /* Signature dotted grid: tiny evenly spaced grains */
+  .dot-grid {
+    background-image: radial-gradient(circle at center, rgb(var(--dot) / var(--dot-alpha)) 0.9px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+  .dot-grid-fine {
+    background-image: radial-gradient(circle at center, rgb(var(--dot) / calc(var(--dot-alpha) * .8)) 0.7px, transparent 1.1px);
+    background-size: 14px 14px;
+  }
+  .dot-grid-animated { @apply dot-grid animate-drift; }
+  /* Gold-lit patch of grid behind the jackpot */
+  .dot-glow {
+    background-image: radial-gradient(circle at center, rgb(var(--gold) / .55) 1.1px, transparent 1.6px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Ticket card: notched edges reference a physical ticket stub */
+  .ticket {
+    @apply relative rounded-ticket border border-line bg-card;
+    -webkit-mask: radial-gradient(circle 9px at 0 62%, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 9px at 100% 62%, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 9px at 0 62%, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 9px at 100% 62%, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .perforation { background-image: linear-gradient(to right, rgb(var(--line)) 50%, transparent 0); background-size: 10px 1px; background-repeat: repeat-x; height: 1px; }
+
+  .prose-winnet { @apply text-[1.02rem] leading-[1.75] text-ink/90 max-w-[68ch]; }
+  .prose-winnet h2 { @apply font-display text-xl mt-10 mb-3 text-ink; }
+  .prose-winnet h3 { @apply font-display text-lg mt-8 mb-2 text-ink; }
+  .prose-winnet p { @apply my-4; }
+  .prose-winnet ul { @apply my-4 list-disc pl-6 space-y-1.5; }
+  .prose-winnet ol { @apply my-4 list-decimal pl-6 space-y-1.5; }
+  .prose-winnet a { @apply text-gold-deep underline underline-offset-4; }
+  .prose-winnet blockquote { @apply border-l-2 border-gold pl-4 text-muted my-6; }
+  .prose-winnet strong { @apply text-ink font-semibold; }
+  .prose-winnet table { @apply w-full text-sm my-6; }
+  .prose-winnet th, .prose-winnet td { @apply border-b border-line py-2 pr-4 text-left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
