@@ -91,7 +91,7 @@ export async function saveResourceAction(_: ActionResult | null, form: FormData)
   const { data, error } = await q;
   if (error) return { ok: false, error: error.code === 'PGRST116' ? 'You do not have permission to change this record.' : friendlyError(error, 'Could not save. Check the values and try again.') };
   revalidatePath('/', 'layout');
-  if (isCreate) redirect(`/admin/${key}/${encodeURIComponent(String((data as Record<string, unknown>)[pk]))}?saved=1`);
+  if (isCreate) redirect(`/admin/${key}/${encodeURIComponent(String((data as unknown as Record<string, unknown>)[pk]))}?saved=1`);
   return { ok: true, message: 'Saved.' };
 }
 
