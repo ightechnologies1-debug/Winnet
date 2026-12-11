@@ -6,6 +6,23 @@ import { BallRow } from '@/components/Ball';
 import { Badge, Card, LinkButton, buttonClass } from '@/components/ui';
 import { money } from '@/lib/format';
 import type { Ticket } from '@/lib/types';
+import { getProvider } from '@/lib/payments';
+import { createServiceClient } from '@/lib/supabase/admin';
+
+/** When a player returns from Chapa before the webhook lands, confirm directly with the provider. */
+async function reconcile(p: { id: string; provider: string; status: string; amount: number; currency: string }) {
+  if (p.status !== 'pending') return false;
+  const provider = getProvider(p.provider);
+  if (!provider?.verifyByReference) return false;
+  try {
+    const ev = await provider.verifyByReference(p.id);
+    if (!ev) return false;
+    const admin = createServiceClient();
+    if (ev.status === 'succeeded') await admin.rpc('confirm_payment', { p_payment: p.id, p_provider_ref: ev.providerRef, p_amount: ev.amount, p_currency: ev.currency });
+    else await admin.rpc('fail_payment', { p_payment: p.id, p_reason: 'Payment was not completed' });
+    return true;
+  } catch { return false; }
+}
 
 export const metadata: Metadata = { title: 'Order status', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -13,7 +30,10 @@ export const dynamic = 'force-dynamic';
 export default async function CompletePage({ searchParams }: { searchParams: Promise<{ payment?: string }> }) {
   const { payment } = await searchParams;
   const { supabase } = await requireUser('/dashboard/tickets');
-  const { data: p } = await supabase.from('payments').select('*').eq('id', payment ?? '').maybeSingle();
+  let { data: p } = await supabase.from('payments').select('*').eq('id', payment ?? '00000000-0000-0000-0000-000000000000').maybeSingle();
+  if (p && p.metadata?.manual === undefined && await reconcile(p)) {
+    ({ data: p } = await supabase.from('payments').select('*').eq('id', p.id).maybeSingle());
+  }
   if (!p) return <div className="container py-20"><Card className="p-8">Order not found. <Link className="underline" href="/dashboard/transactions">See your transactions</Link>.</Card></div>;
   const { data: tickets } = await supabase.from('tickets').select('*, lottery:lotteries(title, slug)').eq('payment_id', p.id);
   const status = p.status as string;

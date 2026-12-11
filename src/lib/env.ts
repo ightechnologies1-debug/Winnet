@@ -22,6 +22,7 @@ export function serverEnv() {
     },
     stripe: { secret: process.env.STRIPE_SECRET_KEY ?? '', webhookSecret: process.env.STRIPE_WEBHOOK_SECRET ?? '' },
     flutterwave: { secret: process.env.FLUTTERWAVE_SECRET_KEY ?? '', webhookHash: process.env.FLUTTERWAVE_WEBHOOK_HASH ?? '' },
+    chapa: { secret: process.env.CHAPA_SECRET_KEY ?? '', webhookSecret: process.env.CHAPA_WEBHOOK_SECRET ?? '' },
   };
 }
 

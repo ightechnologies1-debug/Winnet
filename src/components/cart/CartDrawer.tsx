@@ -57,7 +57,7 @@ export function CartDrawer() {
             </div>
             {items.length > 0 && (
               <div className="space-y-3 border-t border-line px-5 py-4">
-                <div className="flex items-center justify-between font-semibold"><span>Total</span><span className="font-display text-xl tabular">{money(total, currency ?? 'USD')}</span></div>
+                <div className="flex items-center justify-between font-semibold"><span>Total</span><span className="font-display text-xl tabular">{money(total, currency ?? 'ETB')}</span></div>
                 <Link href="/checkout" onClick={() => setOpen(false)} className={buttonClass('gold', 'lg', 'w-full')}>Go to checkout</Link>
                 <button onClick={clear} className="w-full text-sm text-muted hover:text-ink">Empty cart</button>
               </div>

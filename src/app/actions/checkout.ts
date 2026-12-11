@@ -66,3 +66,32 @@ export async function entryCheckoutAction(input: { competitionId: string; quanti
     return { ok: false, error: e instanceof Error ? e.message : 'Payment could not be started.' };
   }
 }
+
+const RECEIPT_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' };
+
+/** Player submits the transfer reference (and receipt) for a manual Telebirr / bank payment. */
+export async function submitManualPaymentAction(_: { ok: boolean; error?: string; message?: string } | null, form: FormData) {
+  const rl = await rateLimit('manual-payment', 6, 60_000);
+  if (!rl.ok) return { ok: false, error: 'Too many attempts. Please wait a moment.' };
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: 'Please sign in first.' };
+  const paymentId = String(form.get('payment_id') ?? '');
+  const reference = String(form.get('reference') ?? '').trim();
+  if (!/^[0-9a-f-]{36}$/i.test(paymentId)) return { ok: false, error: 'Invalid payment.' };
+  if (reference.replace(/\s/g, '').length < 6) return { ok: false, error: 'Enter the transaction reference from your SMS or receipt.' };
+
+  let path: string | null = null;
+  const file = form.get('receipt');
+  if (file instanceof File && file.size > 0) {
+    const ext = RECEIPT_TYPES[file.type];
+    if (!ext) return { ok: false, error: 'Upload a JPG, PNG, WEBP or PDF receipt.' };
+    if (file.size > 5 * 1024 * 1024) return { ok: false, error: 'The receipt must be smaller than 5 MB.' };
+    path = `${user.id}/${paymentId}-${Date.now()}.${ext}`;
+    const { error: upErr } = await supabase.storage.from('receipts').upload(path, file, { contentType: file.type, upsert: false });
+    if (upErr) return { ok: false, error: 'The receipt could not be uploaded. Please try again.' };
+  }
+  const { error } = await supabase.rpc('submit_manual_payment', { p_payment: paymentId, p_reference: reference, p_receipt_path: path });
+  if (error) return { ok: false, error: friendlyError(error) };
+  return { ok: true, message: 'Thank you. We are checking your payment and will issue your tickets as soon as it is confirmed.' };
+}

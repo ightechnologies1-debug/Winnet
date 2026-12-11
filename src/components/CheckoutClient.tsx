@@ -69,20 +69,23 @@ export function CheckoutClient({ providers, demoMode, cancelled }: { providers: 
           {providers.map((p) => (
             <label key={p.key} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 ${provider === p.key ? 'border-gold bg-gold-soft' : 'border-line'}`}>
               <input type="radio" name="provider" value={p.key} checked={provider === p.key} onChange={() => setProvider(p.key)} className="accent-[rgb(var(--gold))]" />
-              <span className="text-sm font-semibold">{p.name}</span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold">{p.name}</span>
+                <span className="block text-xs text-muted">{p.kind === 'demo' ? 'Simulated, no money taken' : p.kind === 'bank' || p.kind === 'mobile_money' ? 'Transfer, then upload your receipt. Tickets issued after we confirm.' : 'Instant confirmation'}</span>
+              </span>
             </label>
           ))}
           {!providers.length && <Notice tone="error">No payment method is available right now.</Notice>}
         </fieldset>
         <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
           <span className="font-semibold">{items.length} ticket{items.length === 1 ? '' : 's'}</span>
-          <span className="font-display text-2xl tabular">{money(total, currency ?? 'USD')}</span>
+          <span className="font-display text-2xl tabular">{money(total, currency ?? 'ETB')}</span>
         </div>
         <p className="mt-1 text-xs text-muted">Final price and numbers are confirmed by our server.</p>
         {multiCurrency && <Notice tone="error" className="mt-4">Please check out one currency at a time.</Notice>}
         {error && <Notice tone="error" className="mt-4">{error}</Notice>}
         <Button size="lg" className="mt-5 w-full" onClick={pay} disabled={pending || !provider || multiCurrency}>
-          <Lock className="h-4 w-4" /> {pending ? 'Processing' : demoMode && provider === 'demo' ? 'Complete demo purchase' : `Pay ${money(total, currency ?? 'USD')}`}
+          <Lock className="h-4 w-4" /> {pending ? 'Processing' : demoMode && provider === 'demo' ? 'Complete demo purchase' : `Pay ${money(total, currency ?? 'ETB')}`}
         </Button>
         <p className="mt-4 text-xs text-muted">By purchasing you confirm you are of legal age and accept the <Link href="/terms" className="underline">Terms</Link>. Play responsibly.</p>
       </Card>

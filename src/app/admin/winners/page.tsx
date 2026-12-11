@@ -23,7 +23,7 @@ export default async function WinnersAdmin({ searchParams }: { searchParams: Pro
             <tr key={w.id} className="align-top">
               <td className="px-4 py-3 whitespace-nowrap">{dateTime(w.created_at)}</td>
               <td className="px-4 py-3"><Link href={`/admin/users/${w.user_id}`} className="font-semibold hover:underline">{w.profile?.full_name ?? w.public_name}</Link><p className="text-xs text-muted">{w.profile?.email}</p></td>
-              <td className="px-4 py-3">{w.prize_label}{w.prize_value ? <p className="text-xs text-muted">{money(w.prize_value, w.lottery?.currency ?? w.competition?.currency ?? 'USD')}</p> : null}{w.is_demo && <Badge tone="demo">Demo</Badge>}</td>
+              <td className="px-4 py-3">{w.prize_label}{w.prize_value ? <p className="text-xs text-muted">{money(w.prize_value, w.lottery?.currency ?? w.competition?.currency ?? 'ETB')}</p> : null}{w.is_demo && <Badge tone="demo">Demo</Badge>}</td>
               <td className="px-4 py-3">{w.lottery?.title ?? w.competition?.title}</td>
               <td className="px-4 py-3 space-y-1"><StatusBadge status={w.profile?.kyc_status ?? 'unverified'} />{claim ? <div><StatusBadge status={claim.status} /></div> : <p className="text-xs text-muted">No claim yet</p>}</td>
               <td className="px-4 py-3">

@@ -245,3 +245,19 @@ export async function staffReplyAction(_: ActionResult | null, form: FormData): 
     p_ticket: String(form.get('ticket_id')), p_body: String(form.get('body') ?? ''), p_status: String(form.get('status') ?? 'pending'),
   }, 'Reply sent and player notified.', '/admin/support');
 }
+
+export async function reviewManualPaymentAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
+  try {
+    const { supabase } = await staff(['finance_manager']);
+    const id = String(form.get('payment_id') ?? '');
+    const approve = String(form.get('decision')) === 'approve';
+    const note = String(form.get('note') ?? '').trim().slice(0, 300);
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false, error: 'Invalid payment.' };
+    const { data, error } = await supabase.rpc('review_manual_payment', { p_payment: id, p_approve: approve, p_note: note || null });
+    if (error) return { ok: false, error: friendlyError(error) };
+    revalidatePath('/admin/payments');
+    const status = (data as { status?: string })?.status;
+    if (approve && status !== 'succeeded') return { ok: false, error: 'Payment approved, but tickets could not be issued (the draw may be closed or sold out). Refund the player.' };
+    return { ok: true, message: approve ? 'Approved. Tickets were issued to the player.' : 'Rejected. The player was notified.' };
+  } catch (e) { return { ok: false, error: (e as Error).message }; }
+}

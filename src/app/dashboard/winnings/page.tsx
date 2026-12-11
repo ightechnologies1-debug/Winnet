@@ -21,7 +21,7 @@ export default async function Winnings() {
                 <td className="px-4 py-3">{date(w.created_at)}</td>
                 <td className="px-4 py-3 font-semibold">{w.prize_label} {w.is_demo && <Badge tone="demo">Demo</Badge>}</td>
                 <td className="px-4 py-3">{w.lottery?.title ?? w.competition?.title}</td>
-                <td className="px-4 py-3 tabular">{w.prize_value ? money(w.prize_value, w.lottery?.currency ?? w.competition?.currency ?? 'USD') : '—'}</td>
+                <td className="px-4 py-3 tabular">{w.prize_value ? money(w.prize_value, w.lottery?.currency ?? w.competition?.currency ?? 'ETB') : '—'}</td>
                 <td className="px-4 py-3"><StatusBadge status={w.status} /></td>
                 <td className="px-4 py-3">{claim ? <StatusBadge status={claim.status} /> : w.status !== 'rejected' ? <Link href="/dashboard/claims" className="font-semibold text-gold-deep hover:underline">Claim prize</Link> : '—'}</td>
               </tr>

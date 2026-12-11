@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = env.siteUrl.replace(/\/$/, '');
-  const statics = ['', '/lotteries', '/mega-jackpot', '/bid-challenge', '/cashback', '/rewards', '/winners', '/results', '/how-it-works', '/about', '/contact', '/blog', '/faq', '/terms', '/privacy', '/responsible-play'];
+  const statics = ['', '/lotteries', '/mega-jackpot', '/bid-challenge', '/cashback', '/rewards', '/winners', '/results', '/how-it-works', '/about', '/contact', '/blog', '/faq', '/rules', '/terms', '/privacy', '/responsible-play'];
   const [lotteries, comps, posts, draws] = await Promise.all([getLotteries(), getCompetitions(['open', 'settled']), getBlogPosts(200), getPublishedDraws(200)]);
   return [
     ...statics.map((p) => ({ url: `${base}${p}`, changeFrequency: 'daily' as const, priority: p === '' ? 1 : 0.7 })),

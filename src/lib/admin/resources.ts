@@ -37,7 +37,7 @@ export interface ResourceDef {
   exportKey?: string;
 }
 
-const CURRENCIES: [string, string][] = [['USD', 'USD'], ['EUR', 'EUR'], ['GBP', 'GBP'], ['ETB', 'ETB'], ['KES', 'KES'], ['NGN', 'NGN'], ['ZAR', 'ZAR'], ['AED', 'AED'], ['GHS', 'GHS']];
+const CURRENCIES: [string, string][] = [['ETB', 'ETB (Birr)'], ['USD', 'USD'], ['EUR', 'EUR'], ['GBP', 'GBP'], ['KES', 'KES'], ['NGN', 'NGN'], ['ZAR', 'ZAR'], ['AED', 'AED'], ['GHS', 'GHS']];
 const seo: FieldDef = { name: 'seo', label: 'SEO (JSON: title, description)', type: 'json', full: true, help: '{"title": "…", "description": "…"}' };
 
 export const RESOURCES: ResourceDef[] = [
@@ -60,7 +60,7 @@ export const RESOURCES: ResourceDef[] = [
       { name: 'number_max', label: 'Highest number', type: 'number', default: 49 },
       { name: 'pick_count', label: 'Numbers to pick', type: 'number', default: 6 },
       { name: 'ticket_price', label: 'Ticket price', type: 'money', default: 1 },
-      { name: 'currency', label: 'Currency', type: 'select', options: CURRENCIES, default: 'USD' },
+      { name: 'currency', label: 'Currency', type: 'select', options: CURRENCIES, default: 'ETB' },
       { name: 'max_tickets', label: 'Maximum tickets (blank = unlimited)', type: 'number' },
       { name: 'max_tickets_per_user', label: 'Max tickets per player', type: 'number' },
       { name: 'number_of_winners', label: 'Number of winners (raffle)', type: 'number', default: 1 },
@@ -102,7 +102,7 @@ export const RESOURCES: ResourceDef[] = [
       { name: 'kind', label: 'Type', type: 'select', options: [['cash', 'Cash'], ['car', 'Car'], ['house', 'House'], ['phone', 'Phone'], ['electronics', 'Electronics'], ['product', 'Product'], ['other', 'Other']], default: 'product' },
       { name: 'brand', label: 'Brand', type: 'text' },
       { name: 'category_id', label: 'Category', type: 'relation', relation: { table: 'lottery_categories', label: 'name' } },
-      { name: 'value', label: 'Value', type: 'money', default: 0 }, { name: 'currency', label: 'Currency', type: 'select', options: CURRENCIES, default: 'USD' },
+      { name: 'value', label: 'Value', type: 'money', default: 0 }, { name: 'currency', label: 'Currency', type: 'select', options: CURRENCIES, default: 'ETB' },
       { name: 'description', label: 'Description', type: 'textarea', full: true },
       { name: 'image_url', label: 'Main image', type: 'image', full: true },
       { name: 'gallery', label: 'Gallery image URLs (comma separated)', type: 'tags', full: true },
@@ -122,7 +122,7 @@ export const RESOURCES: ResourceDef[] = [
       { name: 'product_name', label: 'Product name', type: 'text', required: true },
       { name: 'prize_id', label: 'Linked prize', type: 'relation', relation: { table: 'prizes', label: 'name' } },
       { name: 'product_value', label: 'Original product value', type: 'money', default: 0 },
-      { name: 'currency', label: 'Currency', type: 'select', options: CURRENCIES, default: 'USD' },
+      { name: 'currency', label: 'Currency', type: 'select', options: CURRENCIES, default: 'ETB' },
       { name: 'product_image_url', label: 'Product image', type: 'image', full: true },
       { name: 'description', label: 'Short description', type: 'textarea', full: true },
       { name: 'participation_fee', label: 'Participation fee (0 = free)', type: 'money', default: 0 },
@@ -289,12 +289,13 @@ export const RESOURCES: ResourceDef[] = [
   },
   {
     key: 'testimonials', table: 'testimonials', label: 'Testimonials', singular: 'testimonial', group: 'Content', roles: ['content_manager'],
-    description: 'Testimonials can only be published when verified, ideally linked to a verified winner. Never publish invented quotes.',
-    list: [{ name: 'name', label: 'Name' }, { name: 'is_verified', label: 'Verified', type: 'boolean' }, { name: 'is_published', label: 'Published', type: 'boolean' }],
-    order: ['sort_order', true], canCreate: true, canDelete: true,
+    description: 'Players submit reviews from their dashboard; they arrive here unpublished. Check each one is genuine, tick “verified”, then publish. Never publish invented quotes.',
+    list: [{ name: 'name', label: 'Name' }, { name: 'rating', label: 'Stars' }, { name: 'city', label: 'City' }, { name: 'is_verified', label: 'Verified', type: 'boolean' }, { name: 'is_published', label: 'Published', type: 'boolean' }, { name: 'created_at', label: 'Received', type: 'datetime' }],
+    order: ['created_at', false], canCreate: true, canDelete: true,
     fields: [
       { name: 'name', label: 'Name', type: 'text', required: true }, { name: 'winner_id', label: 'Verified winner', type: 'relation', relation: { table: 'winners', label: 'public_name', filter: ['status', 'verified'] } },
-      { name: 'quote', label: 'Quote (their own words)', type: 'textarea', required: true, full: true }, { name: 'avatar_url', label: 'Photo (with consent)', type: 'image', full: true },
+      { name: 'quote', label: 'Quote (their own words)', type: 'textarea', required: true, full: true },
+      { name: 'rating', label: 'Stars (1–5)', type: 'number' }, { name: 'city', label: 'City', type: 'text' }, { name: 'avatar_url', label: 'Photo (with consent)', type: 'image', full: true },
       { name: 'is_verified', label: 'I confirm this is a real, consented quote', type: 'boolean' }, { name: 'is_published', label: 'Published', type: 'boolean' },
       { name: 'sort_order', label: 'Order', type: 'number', default: 0 },
     ],

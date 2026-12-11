@@ -25,6 +25,9 @@ export async function startPayment(row: CheckoutRow, description: string, email:
     cancelUrl: `${env.siteUrl}/checkout?cancelled=1`,
   });
 
+  if (result.kind === 'manual') {
+    return { status: 'pending', redirect: `/checkout/manual?payment=${row.payment_id}` };
+  }
   if (result.kind === 'confirmed') {
     if (!provider.isDemo) throw new Error('Inline confirmation is only allowed for the demo provider.');
     const admin = createServiceClient();

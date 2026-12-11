@@ -162,3 +162,15 @@ export async function replySupportAction(_: ActionResult | null, form: FormData)
   revalidatePath('/dashboard/support');
   return { ok: true, message: 'Reply sent.' };
 }
+
+export async function submitTestimonialAction(_: { ok: boolean; error?: string; message?: string } | null, form: FormData) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: 'Please sign in first.' };
+  const quote = String(form.get('quote') ?? '').trim();
+  const rating = Math.max(1, Math.min(5, Number(form.get('rating') ?? 5) || 5));
+  const city = String(form.get('city') ?? '').trim().slice(0, 60);
+  const { error } = await supabase.rpc('submit_testimonial', { p_quote: quote, p_rating: rating, p_city: city || null });
+  if (error) return { ok: false, error: friendlyError(error) };
+  return { ok: true, message: 'Thank you! Our team will review your words before they appear on the site.' };
+}

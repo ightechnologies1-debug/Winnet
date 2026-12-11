@@ -6,7 +6,7 @@ import { animate, useReducedMotion } from 'framer-motion';
  * Animates up to the REAL jackpot value supplied by the server.
  * It never invents growth: the final number is exactly `value`.
  */
-export function JackpotCounter({ value, currency = 'USD', className }: { value: number; currency?: string; className?: string }) {
+export function JackpotCounter({ value, currency = 'ETB', className }: { value: number; currency?: string; className?: string }) {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(reduce ? value : value * 0.82);
   const started = useRef(false);

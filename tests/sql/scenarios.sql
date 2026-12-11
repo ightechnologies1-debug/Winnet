@@ -66,10 +66,10 @@ insert into t_ctx select 'pay1', public.create_checkout(jsonb_build_array(
   jsonb_build_object('lottery_id', (select id from public.lotteries where slug='win-iphone-pro'), 'numbers', '[12]'::jsonb)
 ), 'demo', 'alice-order-0001') ->> 'payment_id';
 
-select pg_temp.check((select amount from public.payments where id = (select v::uuid from t_ctx where k='pay1')) = 37.00, 'server computed total (5+5+25+2)');
+select pg_temp.check((select amount from public.payments where id = (select v::uuid from t_ctx where k='pay1')) = 750.00, 'server computed total in ETB (100+100+500+50)');
 select pg_temp.check((select (public.create_checkout('[]'::jsonb, 'demo', 'alice-order-0001') ->> 'duplicate')::boolean), 'idempotency key returns existing payment');
 select pg_temp.check((select count(*) from public.tickets) = 0, 'no tickets before server confirmation');
-select pg_temp.expect_error($$select public.confirm_payment((select v::uuid from t_ctx where k='pay1'), 'x', 37, 'USD')$$, 'permission denied');
+select pg_temp.expect_error($$select public.confirm_payment((select v::uuid from t_ctx where k='pay1'), 'x', 750, 'ETB')$$, 'permission denied');
 select pg_temp.expect_error($$insert into public.tickets (ticket_code, lottery_id, draw_id, user_id, numbers) select 'WN-HACK', l.id, d.id, auth.uid(), '{1,2,3,4,5,6}' from public.lotteries l join public.draws d on d.lottery_id = l.id limit 1$$, 'row-level security');
 update public.profiles set kyc_status = 'verified', reward_points = 999999, is_suspended = false where id = auth.uid();
 select pg_temp.check((select kyc_status = 'unverified' and reward_points = 100 from public.profiles where id = auth.uid()), 'protected profile columns cannot be self-edited');
@@ -78,19 +78,19 @@ reset role;
 -- ===================== Server confirms payment =======================
 select set_config('request.jwt.claim.role', 'service_role', false), set_config('request.jwt.claim.sub', '', false);
 set role service_role;
-select pg_temp.check((select public.confirm_payment((select v::uuid from t_ctx where k='pay1'), 'demo_ref_1', 37, 'USD') ->> 'status') = 'succeeded', 'payment confirmed');
-select pg_temp.check((select (public.confirm_payment((select v::uuid from t_ctx where k='pay1'), 'demo_ref_1', 37, 'USD') ->> 'duplicate')::boolean), 'duplicate confirmation is a no-op');
+select pg_temp.check((select public.confirm_payment((select v::uuid from t_ctx where k='pay1'), 'demo_ref_1', 750, 'ETB') ->> 'status') = 'succeeded', 'payment confirmed');
+select pg_temp.check((select (public.confirm_payment((select v::uuid from t_ctx where k='pay1'), 'demo_ref_1', 750, 'ETB') ->> 'duplicate')::boolean), 'duplicate confirmation is a no-op');
 reset role;
 
 select pg_temp.check((select count(*) from public.tickets where payment_id = (select v::uuid from t_ctx where k='pay1')) = 4, '4 tickets issued');
 select pg_temp.check((select numbers = '{3,7,8,19,22,41}' from public.tickets where is_quick_pick = false and raffle_number is null), 'manual numbers stored sorted');
 select pg_temp.check((select tickets_sold from public.lotteries where slug = 'mega-jackpot') = 2, 'tickets_sold updated');
-select pg_temp.check((select jackpot_amount from public.lotteries where slug = 'mega-jackpot') = 1000000, 'demo purchases do not inflate real jackpot');
+select pg_temp.check((select jackpot_amount from public.lotteries where slug = 'mega-jackpot') = 50000000, 'demo purchases do not inflate real jackpot');
 select pg_temp.check((select count(*) from public.cashback_records where status = 'pending') = 2, 'welcome + weekly cashback pending');
-select pg_temp.check((select sum(amount) from public.cashback_records) = round(37 * 0.05, 2) + round(37 * 0.02, 2), 'cashback amounts computed server-side');
-select pg_temp.check((select reward_points from public.profiles where email = 'alice@winnet.test') = 100 + 370, 'purchase points 10/unit');
+select pg_temp.check((select sum(amount) from public.cashback_records) = round(750 * 0.05, 2) + round(750 * 0.02, 2), 'cashback amounts computed server-side');
+select pg_temp.check((select reward_points from public.profiles where email = 'alice@winnet.test') = 100 + 375, 'purchase points 0.5 per ETB');
 select pg_temp.check((select count(*) from public.wallet_transactions where type = 'purchase' and is_demo) = 1, 'demo purchase in wallet history');
-select pg_temp.check((select reward_points from public.profiles where email = 'alice@winnet.test') = 470, 'referral not paid to referred user');
+select pg_temp.check((select reward_points from public.profiles where email = 'alice@winnet.test') = 475, 'referral not paid to referred user');
 
 -- ===================== As Bob ========================================
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000b0', false),
@@ -200,7 +200,7 @@ insert into t_ctx select 'pay2', public.create_checkout(jsonb_build_array(
 reset role;
 select set_config('request.jwt.claim.role', 'service_role', false);
 set role service_role;
-select public.confirm_payment((select v::uuid from t_ctx where k='pay2'), 'demo_ref_2', 4, 'USD');
+select public.confirm_payment((select v::uuid from t_ctx where k='pay2'), 'demo_ref_2', 100, 'ETB');
 reset role;
 select pg_temp.check((select tickets_sold from public.lotteries where slug='win-iphone-pro') = 3, 'iPhone raffle has 3 tickets');
 select pg_temp.check((select count(*) from public.cashback_records where payment_id = (select v::uuid from t_ctx where k='pay2')) = 2, 'Bob got welcome + weekly cashback');

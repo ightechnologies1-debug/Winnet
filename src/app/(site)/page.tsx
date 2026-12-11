@@ -2,7 +2,9 @@ import { Hero, LotteryRow, MegaBand, BidBand, CashbackBand, WinnersBand, HowItWo
 import { getCashbackCampaigns, getCompetitions, getFaqs, getHomeSections, getLotteries, getMegaLottery, getPublishedDraws, getRewardTiers, getSettings, getVerifiedWinners } from '@/lib/data';
 import type { ReactNode } from 'react';
 import { CategoryStrip, DrawTicker } from '@/components/CategoryStrip';
-import { getCategories } from '@/lib/data';
+import { getCategories, getTestimonials } from '@/lib/data';
+import { TestimonialsBand } from '@/components/Testimonials';
+import { GameCompare } from '@/components/GameCompare';
 import { date } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +17,7 @@ export default async function HomePage() {
   ]);
   const demo = settings.demo_mode;
   const lastMegaDraw = mega ? draws.find((d) => d.lottery_id === mega.id) ?? null : null;
-  const [soon, cats] = await Promise.all([getLotteries({ limit: 10 }), getCategories()]);
+  const [soon, cats, testimonials] = await Promise.all([getLotteries({ limit: 10 }), getCategories(), getTestimonials(6)]);
   const upcoming = soon.filter((l) => !l.is_mega).slice(0, 3);
   const ticker = soon.filter((l) => l.next_draw_at).map((l) => ({ slug: l.slug, title: l.title, when: `Draw ${date(l.next_draw_at)}` }));
 
@@ -30,9 +32,9 @@ export default async function HomePage() {
     win_car: <LotteryRow s={sections.get('win_car')} lotteries={cars} demo={demo} fallbackTitle="Win a Car" href="/lotteries?category=cars" />,
     win_house: <LotteryRow s={sections.get('win_house')} lotteries={houses} demo={demo} fallbackTitle="Win a House" href="/lotteries?category=houses" />,
     win_smartphone: <LotteryRow s={sections.get('win_smartphone')} lotteries={tech} demo={demo} fallbackTitle="Win a Smartphone" href="/lotteries?category=technology" />,
-    bid_challenge: <BidBand s={sections.get('bid_challenge')} comps={comps} demo={demo} />,
+    bid_challenge: <><BidBand s={sections.get('bid_challenge')} comps={comps} demo={demo} /><GameCompare /></>,
     cashback: <CashbackBand s={sections.get('cashback')} campaigns={campaigns} tiers={tiers} />,
-    recent_winners: <WinnersBand s={sections.get('recent_winners')} winners={winners} />,
+    recent_winners: <><WinnersBand s={sections.get('recent_winners')} winners={winners} /><TestimonialsBand items={testimonials} /></>,
     how_it_works: <HowItWorks s={sections.get('how_it_works')} />,
     faq: <FaqBlock s={sections.get('faq')} faqs={faqs} />,
     newsletter: <NewsletterBand s={sections.get('newsletter')} />,

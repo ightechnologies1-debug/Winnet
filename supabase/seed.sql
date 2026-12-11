@@ -8,7 +8,7 @@
 
 -- Categories ----------------------------------------------------------
 insert into public.lottery_categories (slug, name, description, icon, sort_order) values
-  ('cash',       'Cash Jackpots',    'From $1,000 to million-dollar jackpots.',            'banknote', 1),
+  ('cash',       'Cash Jackpots',    'From ETB 10,000 to multi-million jackpots.',            'banknote', 1),
   ('cars',       'Cars',             'Toyota, Mercedes-Benz, BMW, Tesla, Range Rover and more.', 'car', 2),
   ('houses',     'Houses',           'Apartments, luxury houses, villas and properties.',  'home', 3),
   ('technology', 'Technology',       'Phones, laptops, consoles and smart TVs.',           'smartphone', 4),
@@ -58,7 +58,7 @@ values
    'Choose 6 different numbers from 1–49 or use Quick Pick. Winning numbers are derived from a seed committed before sales close (SHA-256 commitment shown on the draw page) combined with the hash of all tickets sold. If no ticket matches 6, the jackpot rolls over.', 1),
 
   ('daily-cash-1000', 'Daily $1,000 Cash', 'A new draw every day',
-   'Pick 5 numbers from 1 to 36. Match all five to win $1,000.',
+   'Pick 5 numbers from 1 to 36. Match all five to win ETB 10,000.',
    (select id from public.lottery_categories where slug='special'), (select id from public.prizes where slug='cash-1000'),
    'https://images.unsplash.com/photo-1515548212260-ac87067b15ab?auto=format&fit=crop&w=1200&q=80', 'pick', 1, 36, 5, 1, null, 20, 'daily', true, false, 0, 0, 0, 1,
    '[{"tier":1,"matches":5,"label":"Match 5","prize_amount":1000},{"tier":2,"matches":4,"label":"Match 4","prize_amount":20}]',
@@ -194,3 +194,80 @@ insert into public.banners (title, subtitle, href, cta_label, placement, sort_or
 
 insert into public.announcements (title, body, href, level) values
   ('Demo mode', 'Winnet is running in demo mode: purchases, tickets and results are simulated and have no monetary value.', '/responsible-play', 'warning');
+
+-- =====================================================================
+-- Ethiopia launch: the demo catalogue is priced in ETB with full rules.
+-- (Same conversion as migration 006, applied after the base catalogue.)
+-- =====================================================================
+-- ---------------------------------------------------------------------
+-- 4. Existing demo catalogue → ETB (no-op on a fresh install; seed.sql is already ETB)
+-- ---------------------------------------------------------------------
+update public.prizes p set currency = 'ETB', value = v.value, name = coalesce(v.name, p.name)
+from (values
+  ('cash-1000', 10000::numeric, 'ETB 10,000 Cash'), ('cash-10000', 100000, 'ETB 100,000 Cash'), ('cash-100000', 1000000, 'ETB 1,000,000 Cash'),
+  ('mega-jackpot', 50000000, null), ('toyota-land-cruiser', 14500000, null), ('tesla-model-3', 7500000, null), ('mercedes-c-class', 9800000, null),
+  ('city-apartment', 12000000, null), ('luxury-villa', 45000000, null), ('iphone-pro', 185000, null), ('galaxy-ultra', 175000, null),
+  ('macbook-pro', 260000, null), ('playstation-5', 85000, null), ('smart-tv-65', 120000, null), ('motorcycle', 950000, null)
+) as v(slug, value, name)
+where p.slug = v.slug;
+
+update public.lotteries l set currency = 'ETB', ticket_price = v.price, title = coalesce(v.title, l.title),
+       jackpot_amount = v.jackpot, jackpot_seed_amount = v.jackpot, prize_structure = coalesce(v.structure, l.prize_structure)
+from (values
+  ('mega-jackpot', 100::numeric, null, 50000000::numeric,
+     '[{"tier":1,"label":"Jackpot","matches":6,"share_pct":100},{"tier":2,"label":"Match 5","matches":5,"prize_amount":100000},{"tier":3,"label":"Match 4","matches":4,"prize_amount":2000},{"tier":4,"label":"Match 3","matches":3,"prize_amount":200}]'::jsonb),
+  ('daily-cash-1000', 20, 'Daily ETB 10,000 Cash', 0,
+     '[{"tier":1,"label":"Match 5","matches":5,"prize_amount":10000},{"tier":2,"label":"Match 4","matches":4,"prize_amount":200}]'::jsonb),
+  ('win-toyota-land-cruiser', 500, null, 0, null), ('win-tesla-model-3', 300, null, 0, null), ('win-city-apartment', 500, null, 0, null),
+  ('win-iphone-pro', 50, null, 0, null), ('win-macbook-pro', 50, null, 0, null), ('daily-lucky-draw', 0, null, 0, null)
+) as v(slug, price, title, jackpot, structure)
+where l.slug = v.slug and l.tickets_sold = 0;
+
+update public.competitions c set currency = 'ETB', product_value = v.value, participation_fee = v.fee
+from (values ('iphone-lowest-unique', 185000::numeric, 0::numeric), ('smart-tv-prize-draw', 120000, 0)) as v(slug, value, fee)
+where c.slug = v.slug;
+
+update public.cashback_campaigns set max_cashback_per_tx = max_cashback_per_tx * 20, max_cashback_per_user = max_cashback_per_user * 20
+where max_cashback_per_tx < 100;
+
+-- Purchase points: ~10 points per USD becomes 1 point per 2 ETB
+update public.reward_campaigns set points_per_unit = 0.5 where type = 'purchase' and points_per_unit = 10;
+
+-- ---------------------------------------------------------------------
+-- 5. Rules for every lottery (editable in Admin → Lotteries)
+-- ---------------------------------------------------------------------
+-- default_lottery_rules() is created in migration 006
+create or replace function public.default_lottery_rules(l public.lotteries)
+returns text language sql stable set search_path = public as $$
+  select concat_ws(E'\n\n',
+    '## How to play',
+    case when l.mode = 'pick'
+      then format(E'- Choose **%s numbers** from %s to %s, or use **Quick Pick** to let our server choose for you.\n- Each line costs **%s**.', l.pick_count, l.number_min, l.number_max,
+                  case when l.ticket_price = 0 then 'nothing (free entry, one per person per draw)' else l.currency || ' ' || to_char(l.ticket_price, 'FM999,999,990') end)
+      else format(E'- Choose **one ticket number** from %s to %s. Each number can be sold only once.\n- Each ticket costs **%s**.%s', l.number_min, l.number_max,
+                  case when l.ticket_price = 0 then 'nothing (free entry)' else l.currency || ' ' || to_char(l.ticket_price, 'FM999,999,990') end,
+                  case when l.max_tickets is not null then format(E'\n- Only **%s tickets** are available.', to_char(l.max_tickets, 'FM999,999,990')) else '' end)
+    end,
+    case when l.max_tickets_per_user is not null then format('- Maximum %s tickets per person.', l.max_tickets_per_user) end,
+    '## How the winner is chosen',
+    case when l.mode = 'pick'
+      then '- Winning numbers are generated on our server at the scheduled draw time. Prizes are paid by how many of your numbers match, as shown in the prize table.'
+      else '- One winning ticket number is selected at random from all tickets sold.' end,
+    '- Before sales close we publish a fingerprint (hash) of a secret draw seed. After the draw we reveal the seed so anyone can check the result on the draw page.',
+    '- If not enough tickets are sold, the draw may be moved to a new date or all tickets refunded in full. You will be notified either way.',
+    '## Who can play',
+    '- You must be 18 or older and live where taking part is legal. One account per person.',
+    '- Staff and their immediate families cannot win.',
+    '## Prizes',
+    '- Winners are notified in their dashboard and by email, and must claim within **30 days** with valid identification.',
+    '- Physical prizes are delivered in Ethiopia. Any taxes or fees required by law are handled as set out in the full rules.',
+    '- Prizes cannot be exchanged for cash unless stated.',
+    'Read the full [Official Rules](/rules) and [Terms](/terms).');
+$$;
+
+update public.lotteries l set rules = public.default_lottery_rules(l)
+where l.rules is null or l.rules ~ '\$' or l.rules not like '%## How the winner is chosen%';
+
+update public.competitions c set rules = c.rules || E'\n\nRead the full [Official Rules](/rules) and [Terms](/terms).'
+where c.rules not like '%/rules%';
+

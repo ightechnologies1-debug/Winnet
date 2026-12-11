@@ -3,11 +3,17 @@ import { serverEnv } from '@/lib/env';
 import { demoProvider } from './demo';
 import { stripeProvider } from './stripe';
 import { flutterwaveProvider } from './flutterwave';
+import { chapaProvider } from './chapa';
+import { manualProvider } from './manual';
 import type { PaymentProvider } from './types';
 
-// Bank transfer and mobile-money aggregators plug in here with the same interface.
+// Every adapter shares one interface. Manual methods are reviewed by finance staff.
 const providers: Record<string, PaymentProvider> = {
   demo: demoProvider,
+  chapa: chapaProvider,
+  telebirr: manualProvider('telebirr', 'Telebirr transfer'),
+  cbe: manualProvider('cbe', 'CBE bank transfer'),
+  bank_transfer: manualProvider('bank_transfer', 'Bank transfer'),
   stripe: stripeProvider,
   flutterwave: flutterwaveProvider,
 };

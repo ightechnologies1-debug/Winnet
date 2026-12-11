@@ -8,7 +8,7 @@ import type {
 } from '@/lib/types';
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  site_name: 'WINNET', tagline: 'Play Your Numbers. Win Your Dreams.', currency: 'USD',
+  site_name: 'WINNET', tagline: 'Play Your Numbers. Win Your Dreams.', currency: 'ETB',
   demo_mode: true, real_money_enabled: false, paid_competitions_enabled: false, withdrawals_enabled: false,
   deposits_enabled: false, cashback_redemption_enabled: false, gifting_enabled: true, wheel_enabled: true,
   min_age: 18, blocked_countries: [], allowed_countries: [], cashback_hold_days: 7,
@@ -238,3 +238,12 @@ export async function getWheelSegments() {
   const { data } = await s.from('wheel_segments').select('*').eq('is_active', true).order('sort_order');
   return (data ?? []) as { id: string; label: string; reward_points: number; weight: number; color: string | null }[];
 }
+
+export interface Testimonial { id: string; name: string; quote: string; rating: number | null; city: string | null; avatar_url: string | null; winner_id: string | null }
+export const getTestimonials = cache(async (limit = 6) => {
+  const s = await db();
+  if (!s) return [] as Testimonial[];
+  const { data } = await s.from('testimonials').select('id, name, quote, rating, city, avatar_url, winner_id')
+    .eq('is_published', true).order('sort_order').order('created_at', { ascending: false }).limit(limit);
+  return (data ?? []) as Testimonial[];
+});

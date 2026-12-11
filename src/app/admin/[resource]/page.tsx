@@ -33,7 +33,7 @@ export default async function ResourceList({ params, searchParams }: { params: P
 
   const cell = (type: string | undefined, v: unknown, row: Record<string, unknown>) => {
     if (type === 'boolean') return v ? <Badge tone="success">Yes</Badge> : <Badge>No</Badge>;
-    if (type === 'money') return money(Number(v ?? 0), String(row.currency ?? 'USD'));
+    if (type === 'money') return money(Number(v ?? 0), String(row.currency ?? 'ETB'));
     if (type === 'datetime') return dateTime(v as string | null);
     if (type === 'status') return <StatusBadge status={String(v)} />;
     // eslint-disable-next-line @next/next/no-img-element

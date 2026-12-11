@@ -18,7 +18,7 @@ export default async function MyBids() {
             <tr key={b.id}>
               <td className="px-4 py-3 whitespace-nowrap">{dateTime(b.created_at)}</td>
               <td className="px-4 py-3"><Link href={`/bid-challenge/${b.competition?.slug}`} className="font-semibold hover:underline">{b.competition?.title}</Link></td>
-              <td className="px-4 py-3 font-display tabular">{money(b.amount, b.competition?.currency ?? 'USD')}</td>
+              <td className="px-4 py-3 font-display tabular">{money(b.amount, b.competition?.currency ?? 'ETB')}</td>
               <td className="px-4 py-3"><StatusBadge status={b.competition?.status ?? 'open'} /></td>
               <td className="px-4 py-3">{b.is_winner ? <Badge tone="success">Winner</Badge> : b.is_unique == null ? <span className="text-muted">Private</span> : b.is_unique ? <Badge tone="gold">Unique</Badge> : <Badge>Not unique</Badge>}</td>
             </tr>

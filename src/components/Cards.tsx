@@ -81,7 +81,7 @@ export function CompetitionCard({ c, participants, demo }: { c: Competition; par
 
 export function WinnerCard({ w }: { w: Winner }) {
   const source = w.lottery?.title ?? w.competition?.title ?? 'Winnet draw';
-  const currency = w.lottery?.currency ?? w.competition?.currency ?? 'USD';
+  const currency = w.lottery?.currency ?? w.competition?.currency ?? 'ETB';
   return (
     <article className="overflow-hidden rounded-2xl border border-line bg-card">
       <div className="relative aspect-[16/10] bg-surface">

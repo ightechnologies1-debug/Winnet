@@ -7,6 +7,7 @@ import { Card, EmptyState, LinkButton, Notice, Stat, StatusBadge } from '@/compo
 import { money, relative, date } from '@/lib/format';
 import { tierFor } from '@/lib/engine/cashback';
 import type { Notification, Ticket } from '@/lib/types';
+import { ReviewForm } from '@/components/ReviewForm';
 
 export default async function Overview({ searchParams }: { searchParams: Promise<{ password?: string }> }) {
   const { supabase, user, profile } = await requireUser();
@@ -68,6 +69,11 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <Card className="p-6"><h2 className="font-display text-base">Wallet</h2><p className="mt-3 font-display text-2xl tabular">{money(wallet.data?.available ?? 0, wallet.data?.currency ?? settings.currency)}</p><p className="text-xs text-muted">{money(wallet.data?.pending ?? 0, settings.currency)} pending</p><LinkButton href="/dashboard/wallet" variant="outline" size="sm" className="mt-4">Open wallet</LinkButton></Card>
         <Card className="p-6"><h2 className="font-display text-base">Eligible rewards</h2><p className="mt-3 text-sm text-muted">Spin the daily promotional wheel and share your referral code to earn points.</p><LinkButton href="/dashboard/rewards" variant="outline" size="sm" className="mt-4">Go to rewards</LinkButton></Card>
       </div>
+      <Card id="review" className="scroll-mt-24 p-6">
+        <h2 className="font-display text-lg">Share your experience</h2>
+        <p className="mt-1 text-sm text-muted">Your review helps other players. Our team checks every review before it appears on the site.</p>
+        <div className="mt-4 max-w-xl"><ReviewForm /></div>
+      </Card>
     </>
   );
 }

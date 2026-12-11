@@ -19,6 +19,7 @@ export const NAV = [
   { href: '/winners', label: 'Winners' },
   { href: '/results', label: 'Results' },
   { href: '/how-it-works', label: 'How It Works' },
+  { href: '/rules', label: 'Rules' },
 ];
 
 export async function Header() {

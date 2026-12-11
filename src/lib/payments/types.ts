@@ -10,7 +10,8 @@ export interface StartPaymentInput {
 
 export type StartPaymentResult =
   | { kind: 'redirect'; url: string; providerRef: string }
-  | { kind: 'confirmed'; providerRef: string };     // only the demo provider confirms inline
+  | { kind: 'confirmed'; providerRef: string }      // only the demo provider confirms inline
+  | { kind: 'manual'; providerRef: string };        // player pays outside, then submits a receipt for staff review
 
 export interface VerifiedEvent {
   eventId: string;
@@ -33,4 +34,8 @@ export interface PaymentProvider {
   /** Verify signature AND re-fetch the transaction from the provider. Return null to ignore. */
   verifyWebhook(req: Request, rawBody: string): Promise<VerifiedEvent | null>;
   refund?(providerRef: string, amount: number, currency: string): Promise<void>;
+  /** Re-check a payment directly with the provider (used when the player returns from checkout). */
+  verifyByReference?(paymentId: string): Promise<VerifiedEvent | null>;
+  /** Manual methods: the player transfers money and uploads a receipt; finance approves. */
+  isManual?: boolean;
 }

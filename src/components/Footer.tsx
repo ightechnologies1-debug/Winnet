@@ -25,7 +25,7 @@ export async function Footer() {
         </div>
         <FooterCol title="Play" links={[['/lotteries', 'All lotteries'], ...cats.map((c) => [`/lotteries?category=${c.slug}`, c.name] as [string, string]), ['/mega-jackpot', 'Mega Jackpot'], ['/bid-challenge', 'Bid Challenge']]} />
         <FooterCol title="Winnet" links={[['/about', 'About us'], ['/how-it-works', 'How it works'], ['/winners', 'Winners'], ['/results', 'Results'], ['/blog', 'Blog'], ['/contact', 'Contact us']]} />
-        <FooterCol title="Help" links={[['/faq', 'FAQ'], ['/responsible-play', 'Responsible play'], ['/terms', 'Terms and conditions'], ['/privacy', 'Privacy policy'], ['/dashboard/support', 'Support tickets']]} />
+        <FooterCol title="Help" links={[['/faq', 'FAQ'], ['/responsible-play', 'Responsible play'], ['/rules', 'Official rules'], ['/terms', 'Terms and conditions'], ['/privacy', 'Privacy policy'], ['/dashboard/support', 'Support tickets']]} />
       </div>
       <div className="container relative flex flex-wrap justify-between gap-3 border-t border-line py-6 text-xs text-muted">
         <p>{s.footer.copyright || `© ${new Date().getFullYear()} ${s.site_name}. All rights reserved.`}</p>
