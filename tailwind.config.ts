@@ -36,10 +36,11 @@ const config: Config = {
       keyframes: {
         drift: { '0%': { backgroundPosition: '0 0' }, '100%': { backgroundPosition: '44px 44px' } },
         glint: { '0%,100%': { opacity: '0.35' }, '50%': { opacity: '0.8' } },
+        marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
         bob: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
         shine: { '0%': { transform: 'translateX(-120%) skewX(-20deg)' }, '100%': { transform: 'translateX(220%) skewX(-20deg)' } },
       },
-      animation: { drift: 'drift 18s linear infinite', glint: 'glint 5s ease-in-out infinite', bob: 'bob 4.5s ease-in-out infinite', shine: 'shine 0.9s ease-out' },
+      animation: { drift: 'drift 18s linear infinite', glint: 'glint 5s ease-in-out infinite', bob: 'bob 4.5s ease-in-out infinite', marquee: 'marquee 40s linear infinite', shine: 'shine 0.9s ease-out' },
     },
   },
   plugins: [],

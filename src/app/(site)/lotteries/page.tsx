@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { StaggerGrid } from '@/components/Motion';
+import { CategoryStrip } from '@/components/CategoryStrip';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { LotteryCard } from '@/components/Cards';
@@ -30,10 +31,7 @@ export default async function LotteriesPage({ searchParams }: { searchParams: Pr
     <>
       <PageHeader title="Lotteries" subtitle="Cash jackpots, cars, homes and the latest tech. Pick your numbers or let Quick Pick choose for you." />
       <div className="container py-10">
-        <nav aria-label="Categories" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
-          <Link href={qs({ category: undefined })} className={cn(buttonClass(!sp.category ? 'ink' : 'outline', 'sm'))}>All</Link>
-          {cats.map((c) => <Link key={c.id} href={qs({ category: c.slug })} className={buttonClass(sp.category === c.slug ? 'ink' : 'outline', 'sm')}>{c.name}</Link>)}
-        </nav>
+        <CategoryStrip cats={cats} active={sp.category ?? ''} hrefs={Object.fromEntries([['', qs({ category: undefined })], ...cats.map((c) => [c.slug, qs({ category: c.slug })])])} />
 
         <form className="mt-6 grid gap-3 rounded-2xl border border-line bg-surface p-4 md:grid-cols-[1fr_auto_auto_auto_auto]" role="search">
           {sp.category && <input type="hidden" name="category" value={sp.category} />}

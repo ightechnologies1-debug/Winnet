@@ -26,6 +26,7 @@ export function LotteryCard({ l, demo }: { l: Lottery; demo?: boolean }) {
         <p className="absolute bottom-1.5 left-2 font-display text-sm tabular text-white drop-shadow sm:bottom-2 sm:left-3 sm:text-base">{value ? money(value, l.currency, { compact: true }) : ''}</p>
       </Link>
       <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+        {l.category && <p className="mb-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-gold-deep sm:hidden">{l.category.name}</p>}
         <h3 className="line-clamp-2 font-display text-[0.8rem] leading-snug sm:text-base"><Link href={`/lotteries/${l.slug}`} className="hover:text-gold-deep">{l.title}</Link></h3>
         {(l.prize?.description || l.subtitle) && <p className="mt-1 hidden line-clamp-1 text-xs text-muted sm:block">{l.subtitle || l.prize?.description}</p>}
         <div className="mt-2 flex items-baseline justify-between text-[0.7rem] sm:mt-3 sm:text-xs">
