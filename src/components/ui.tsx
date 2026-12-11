@@ -33,7 +33,7 @@ export function Badge({ tone = 'neutral', className, children }: { tone?: 'neutr
     gold: 'bg-gold-soft text-gold-deep border-gold/40',
     success: 'bg-success/10 text-success border-success/30',
     danger: 'bg-danger/10 text-danger border-danger/30',
-    demo: 'bg-transparent text-gold-deep border-gold border-dashed',
+    demo: 'bg-navy/85 text-gold border-gold border-dashed backdrop-blur',
     navy: 'bg-navy text-white border-navy',
   };
   return <span className={cn('inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold', tones[tone], className)}>{children}</span>;
