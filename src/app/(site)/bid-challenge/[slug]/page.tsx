@@ -44,7 +44,7 @@ export default async function CompetitionPage({ params }: { params: Promise<{ sl
         <nav className="text-sm text-muted" aria-label="Breadcrumb"><Link href="/bid-challenge" className="hover:text-ink">Bid Challenge</Link></nav>
         <div className="mt-3 flex flex-wrap gap-2"><Badge tone="navy">{TYPE[c.type]}</Badge><StatusBadge status={c.status} />{settings.demo_mode && <Badge tone="demo">Demo</Badge>}</div>
         <h1 className="mt-4 font-display text-display-lg">{c.title}</h1>
-        <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-[28px] border border-line bg-surface">
+        <div className="relative mt-6 aspect-[16/9] max-h-[420px] w-full overflow-hidden rounded-[24px] border border-line bg-surface">
           <div className="dot-grid absolute inset-0" />
           <PrizeImage src={c.product_image_url} alt={c.product_name} className="p-10" priority />
         </div>

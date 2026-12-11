@@ -52,8 +52,8 @@ export default async function LotteryPage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="relative overflow-hidden border-b border-line bg-surface">
         <div className="dot-grid absolute inset-0" aria-hidden />
-        <div className="container relative grid gap-10 py-10 lg:grid-cols-2 lg:py-14">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] border border-line bg-card">
+        <div className="container relative grid gap-8 py-8 lg:grid-cols-2 lg:py-10">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] border border-line bg-card lg:self-center">
             <div className="dot-glow absolute inset-0" aria-hidden />
             <PrizeImage src={l.image_url || l.prize?.image_url} alt={l.prize?.name ?? l.title} className="p-10" priority sizes="(max-width: 1024px) 100vw, 50vw" />
           </div>

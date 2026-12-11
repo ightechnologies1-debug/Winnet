@@ -43,7 +43,7 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; font-size: 93.75%; } /* 15px base: everything set in rem scales down together */
   body {
     @apply bg-bg text-ink font-sans antialiased;
     font-feature-settings: 'ss01', 'tnum' 0;

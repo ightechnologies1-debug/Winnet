@@ -12,17 +12,17 @@ export function LotteryCard({ l, demo }: { l: Lottery; demo?: boolean }) {
   const remaining = ticketsRemaining(l.max_tickets, l.tickets_sold);
   const pct = l.max_tickets ? Math.min(100, (l.tickets_sold / l.max_tickets) * 100) : null;
   return (
-    <article className="ticket group flex flex-col overflow-hidden transition-shadow hover:shadow-lift">
-      <Link href={`/lotteries/${l.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-surface" tabIndex={-1} aria-hidden>
+    <article className="ticket group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:hover:translate-y-0">
+      <Link href={`/lotteries/${l.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-surface" tabIndex={-1} aria-hidden>
         <div className="dot-grid absolute inset-0" />
-        <PrizeImage src={l.image_url || l.prize?.image_url} alt="" className="p-6 transition-transform duration-500 group-hover:scale-[1.04]" />
+        <PrizeImage src={l.image_url || l.prize?.image_url} alt="" className="p-6 transition-transform duration-500 group-hover:scale-[1.06]" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {l.category && <Badge>{l.category.name}</Badge>}
           {Number(l.ticket_price) === 0 && <Badge tone="gold">Free entry</Badge>}
           {demo && <Badge tone="demo">Demo</Badge>}
         </div>
       </Link>
-      <div className="flex flex-1 flex-col p-5 pb-4">
+      <div className="flex flex-1 flex-col p-4 pb-3.5">
         <h3 className="font-display text-lg leading-snug"><Link href={`/lotteries/${l.slug}`} className="hover:text-gold-deep">{l.title}</Link></h3>
         {(l.prize?.description || l.subtitle) && <p className="mt-1 line-clamp-2 text-sm text-muted">{l.subtitle || l.prize?.description}</p>}
         <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
@@ -53,10 +53,10 @@ const TYPE_LABEL: Record<string, string> = { lowest_unique: 'Lowest unique bid',
 
 export function CompetitionCard({ c, participants, demo }: { c: Competition; participants?: number; demo?: boolean }) {
   return (
-    <article className="ticket flex flex-col overflow-hidden">
-      <div className="relative aspect-[16/10] bg-surface">
+    <article className="ticket group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:hover:translate-y-0">
+      <div className="relative aspect-[16/10] overflow-hidden bg-surface">
         <div className="dot-grid absolute inset-0" />
-        <PrizeImage src={c.product_image_url} alt="" className="p-6" />
+        <PrizeImage src={c.product_image_url} alt="" className="p-6 transition-transform duration-500 group-hover:scale-[1.06]" />
         <div className="absolute left-3 top-3 flex gap-1.5"><Badge tone="navy">{TYPE_LABEL[c.type]}</Badge>{demo && <Badge tone="demo">Demo</Badge>}</div>
       </div>
       <div className="flex flex-1 flex-col p-5">

@@ -24,9 +24,9 @@ const config: Config = {
       },
       fontSize: {
         // modular scale ~1.25
-        'display-xl': ['clamp(2.4rem, 5.6vw, 4.6rem)', { lineHeight: '1.02', letterSpacing: '-0.035em' }],
-        'display-lg': ['clamp(1.9rem, 3.6vw, 3rem)', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
-        'display-md': ['clamp(1.45rem, 2.4vw, 2rem)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+        'display-xl': ['clamp(1.9rem, 4.2vw, 3.4rem)', { lineHeight: '1.02', letterSpacing: '-0.035em' }],
+        'display-lg': ['clamp(1.55rem, 2.7vw, 2.3rem)', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
+        'display-md': ['clamp(1.25rem, 1.8vw, 1.6rem)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
       },
       boxShadow: {
         lift: '0 1px 0 rgb(var(--line)), 0 18px 40px -24px rgb(var(--shadow) / 0.45)',
@@ -36,8 +36,10 @@ const config: Config = {
       keyframes: {
         drift: { '0%': { backgroundPosition: '0 0' }, '100%': { backgroundPosition: '44px 44px' } },
         glint: { '0%,100%': { opacity: '0.35' }, '50%': { opacity: '0.8' } },
+        bob: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+        shine: { '0%': { transform: 'translateX(-120%) skewX(-20deg)' }, '100%': { transform: 'translateX(220%) skewX(-20deg)' } },
       },
-      animation: { drift: 'drift 18s linear infinite', glint: 'glint 5s ease-in-out infinite' },
+      animation: { drift: 'drift 18s linear infinite', glint: 'glint 5s ease-in-out infinite', bob: 'bob 4.5s ease-in-out infinite', shine: 'shine 0.9s ease-out' },
     },
   },
   plugins: [],

@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { ShieldCheck, Shuffle, Trophy, UserPlus, Percent, Crown, ChevronDown } from 'lucide-react';
-import { Ball, BallRow } from '@/components/Ball';
+import { Ball } from '@/components/Ball';
 import { Countdown } from '@/components/Countdown';
 import { JackpotCounter } from '@/components/JackpotCounter';
 import { PrizeImage } from '@/components/PrizeImage';
 import { LotteryCard, CompetitionCard, WinnerCard } from '@/components/Cards';
 import { NewsletterForm } from '@/components/Newsletter';
+import { Sequence, SequenceItem, StaggerGrid, PopIn, DrawnBalls } from '@/components/Motion';
 import { EmptyState, LinkButton, SectionHeading } from '@/components/ui';
 import { money, date } from '@/lib/format';
 import type { CashbackCampaign, Competition, Draw, Faq, HomeSection, Lottery, RewardTier, Winner } from '@/lib/types';
@@ -18,16 +19,16 @@ export function Hero({ s, mega, lastDraw, upcoming, demo }: { s: S; mega: Lotter
     <section className="relative overflow-hidden border-b border-line">
       <div className="dot-grid-animated absolute inset-0" aria-hidden />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-bg" aria-hidden />
-      <div className="container relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <h1 className="font-display text-display-xl">{s?.title ?? 'Your Next Big Win Starts Here.'}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{s?.subtitle ?? 'Discover exciting prize opportunities. Play, participate and make your dreams possible.'}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+      <div className="container relative grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <Sequence>
+          <SequenceItem><h1 className="font-display text-display-xl">{s?.title ?? 'Your Next Big Win Starts Here.'}</h1></SequenceItem>
+          <SequenceItem><p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{s?.subtitle ?? 'Discover exciting prize opportunities. Play, participate and make your dreams possible.'}</p></SequenceItem>
+          <SequenceItem className="mt-6 flex flex-wrap gap-3">
             <LinkButton href={s?.cta_href ?? '/lotteries'} size="lg">{s?.cta_label ?? 'Explore Lotteries'}</LinkButton>
             <LinkButton href={cfg.secondary_cta_href ?? '/lotteries?sort=value_desc'} size="lg" variant="outline">{cfg.secondary_cta_label ?? 'Explore Prizes'}</LinkButton>
-          </div>
+          </SequenceItem>
           {upcoming.length > 0 && (
-            <div className="mt-12">
+            <SequenceItem className="mt-9">
               <h2 className="text-sm font-semibold text-muted">Upcoming draws</h2>
               <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-card/80 backdrop-blur">
                 {upcoming.map((l) => (
@@ -40,21 +41,21 @@ export function Hero({ s, mega, lastDraw, upcoming, demo }: { s: S; mega: Lotter
                   </li>
                 ))}
               </ul>
-            </div>
+            </SequenceItem>
           )}
-        </div>
+        </Sequence>
 
         {/* Featured jackpot: the signature moment — balls resting on a gold-lit patch of the grid */}
         {mega ? (
           <div className="relative">
             <div className="dot-glow absolute -inset-10 animate-glint" aria-hidden />
-            <div className="relative rounded-[28px] border border-line bg-card/90 p-7 shadow-lift backdrop-blur md:p-9">
+            <PopIn className="relative rounded-[24px] border border-line bg-card/90 p-6 shadow-lift backdrop-blur md:p-7">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-semibold">{mega.title}</p>
                 {demo && <span className="rounded-full border border-dashed border-gold px-2.5 py-0.5 text-xs font-semibold text-gold-deep">Demo</span>}
               </div>
               <p className="mt-6 text-sm text-muted">Current jackpot</p>
-              <JackpotCounter value={Number(mega.jackpot_amount)} currency={mega.currency} className="mt-1 block font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-none tracking-[-0.04em]" />
+              <JackpotCounter value={Number(mega.jackpot_amount)} currency={mega.currency} className="mt-1 block font-display text-[clamp(1.8rem,3.8vw,2.8rem)] leading-none tracking-[-0.04em]" />
               <p className="mt-3 text-sm text-muted">Pick {mega.pick_count} numbers from {mega.number_min} to {mega.number_max}. {money(mega.ticket_price, mega.currency)} per line.</p>
               <div className="mt-7">
                 <p className="mb-2 text-sm text-muted">Next draw {date(mega.next_draw_at)}</p>
@@ -63,16 +64,16 @@ export function Hero({ s, mega, lastDraw, upcoming, demo }: { s: S; mega: Lotter
               {lastDraw?.winning_numbers?.length ? (
                 <div className="mt-7 border-t border-line pt-5">
                   <p className="mb-3 text-sm text-muted">Last draw #{lastDraw.draw_number}</p>
-                  <BallRow numbers={lastDraw.winning_numbers} size="md" />
+                  <DrawnBalls className="flex flex-wrap gap-1.5">{lastDraw.winning_numbers.map((n, i) => <Ball key={i} n={n} size="md" />)}</DrawnBalls>
                 </div>
               ) : null}
-              <LinkButton href={`/lotteries/${mega.slug}`} size="lg" className="mt-8 w-full">Pick your numbers</LinkButton>
-            </div>
+              <LinkButton href={`/lotteries/${mega.slug}`} size="lg" className="mt-7 w-full">Pick your numbers</LinkButton>
+            </PopIn>
           </div>
         ) : (
           <div className="relative hidden lg:block" aria-hidden>
             <div className="dot-glow absolute -inset-10" />
-            <div className="relative flex flex-wrap justify-center gap-3 p-10">{[7, 14, 21, 28, 35, 42].map((n, i) => <Ball key={n} n={n} size="xl" tone={i % 2 ? 'navy' : 'gold'} />)}</div>
+            <div className="relative flex flex-wrap justify-center gap-3 p-10">{[7, 14, 21, 28, 35, 42].map((n, i) => <span key={n} className="animate-bob" style={{ animationDelay: `${i * 0.35}s` }}><Ball n={n} size="xl" tone={i % 2 ? 'navy' : 'gold'} /></span>)}</div>
           </div>
         )}
       </div>
@@ -82,10 +83,10 @@ export function Hero({ s, mega, lastDraw, upcoming, demo }: { s: S; mega: Lotter
 
 export function LotteryRow({ s, lotteries, demo, fallbackTitle, href }: { s: S; lotteries: Lottery[]; demo: boolean; fallbackTitle: string; href: string }) {
   return (
-    <section className="container py-16">
+    <section className="container py-12">
       <SectionHeading title={s?.title ?? fallbackTitle} subtitle={s?.subtitle} action={<LinkButton href={s?.cta_href ?? href} variant="outline" size="sm">{s?.cta_label ?? 'View all'}</LinkButton>} />
       {lotteries.length
-        ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{lotteries.map((l) => <LotteryCard key={l.id} l={l} demo={demo} />)}</div>
+        ? <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{lotteries.map((l) => <LotteryCard key={l.id} l={l} demo={demo} />)}</StaggerGrid>
         : <EmptyState title="New draws are on the way" body="Check back soon or browse all lotteries." action={<LinkButton href="/lotteries" variant="outline">Browse lotteries</LinkButton>} />}
     </section>
   );
@@ -96,11 +97,11 @@ export function MegaBand({ s, mega, demo }: { s: S; mega: Lottery | null; demo: 
   return (
     <section className="relative overflow-hidden bg-navy text-white">
       <div className="absolute inset-0 opacity-[0.16] [background-image:radial-gradient(circle,#fff_0.9px,transparent_1.3px)] [background-size:22px_22px]" aria-hidden />
-      <div className="container relative grid items-center gap-10 py-16 md:grid-cols-2">
+      <div className="container relative grid items-center gap-10 py-12 md:grid-cols-2">
         <div>
           <h2 className="font-display text-display-lg">{s?.title ?? 'Mega Jackpot'}</h2>
           <p className="mt-3 max-w-md text-white/70">{s?.subtitle}</p>
-          <JackpotCounter value={Number(mega.jackpot_amount)} currency={mega.currency} className="mt-6 block font-display text-[clamp(2.4rem,6vw,4.2rem)] leading-none text-gold" />
+          <JackpotCounter value={Number(mega.jackpot_amount)} currency={mega.currency} className="mt-5 block font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-none text-gold" />
           {demo && <p className="mt-2 text-xs text-white/60">Demo jackpot configured by the administrator.</p>}
           <div className="mt-8 flex flex-wrap gap-3">
             <LinkButton href={s?.cta_href ?? '/mega-jackpot'} size="lg">{s?.cta_label ?? 'Play Mega Jackpot'}</LinkButton>
@@ -117,7 +118,7 @@ export function MegaBand({ s, mega, demo }: { s: S; mega: Lottery | null; demo: 
 
 export function BidBand({ s, comps, demo }: { s: S; comps: Competition[]; demo: boolean }) {
   return (
-    <section className="container py-16">
+    <section className="container py-12">
       <SectionHeading title={s?.title ?? 'Winnet Bid Challenge'} subtitle={s?.subtitle} action={<LinkButton href={s?.cta_href ?? '/bid-challenge'} variant="outline" size="sm">{s?.cta_label ?? 'All challenges'}</LinkButton>} />
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-7">
@@ -148,7 +149,7 @@ export function BidBand({ s, comps, demo }: { s: S; comps: Competition[]; demo: 
 export function CashbackBand({ s, campaigns, tiers }: { s: S; campaigns: CashbackCampaign[]; tiers: RewardTier[] }) {
   return (
     <section className="border-y border-line bg-surface">
-      <div className="container grid gap-10 py-16 lg:grid-cols-2">
+      <div className="container grid gap-10 py-12 lg:grid-cols-2">
         <div>
           <h2 className="font-display text-display-md">{s?.title ?? 'Cashback & Rewards'}</h2>
           <p className="mt-3 max-w-lg text-muted">{s?.subtitle}</p>
@@ -184,10 +185,10 @@ export function CashbackBand({ s, campaigns, tiers }: { s: S; campaigns: Cashbac
 
 export function WinnersBand({ s, winners }: { s: S; winners: Winner[] }) {
   return (
-    <section className="container py-16">
+    <section className="container py-12">
       <SectionHeading title={s?.title ?? 'Recent Winners'} subtitle={s?.subtitle} action={<LinkButton href={s?.cta_href ?? '/winners'} variant="outline" size="sm">{s?.cta_label ?? 'Winner Center'}</LinkButton>} />
       {winners.length
-        ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{winners.map((w) => <WinnerCard key={w.id} w={w} />)}</div>
+        ? <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{winners.map((w) => <WinnerCard key={w.id} w={w} />)}</StaggerGrid>
         : <EmptyState title="Our first winners will appear here" body="Only verified winners from real, published draws are shown. We never display sample winners." action={<LinkButton href="/results" variant="outline">See draw results</LinkButton>} />}
     </section>
   );
@@ -197,7 +198,7 @@ const STEP_ICONS = [UserPlus, Trophy, Shuffle, ShieldCheck];
 export function HowItWorks({ s }: { s: S }) {
   const steps = ((s?.config as { steps?: { title: string; text: string }[] })?.steps) ?? [];
   return (
-    <section className="container py-16">
+    <section className="container py-12">
       <SectionHeading title={s?.title ?? 'How Winnet Works'} subtitle={s?.subtitle} />
       <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((st, i) => {
@@ -221,7 +222,7 @@ export function HowItWorks({ s }: { s: S }) {
 export function FaqBlock({ s, faqs }: { s: S; faqs: Faq[] }) {
   if (!faqs.length) return null;
   return (
-    <section className="container grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr]">
+    <section className="container grid gap-10 py-12 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
         <h2 className="font-display text-display-md">{s?.title ?? 'Frequently Asked Questions'}</h2>
         {s?.subtitle && <p className="mt-3 text-muted">{s.subtitle}</p>}
