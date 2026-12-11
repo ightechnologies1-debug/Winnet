@@ -67,3 +67,12 @@ countries, and the legal switches.
 3. Set provider secrets as environment variables and `REAL_MONEY_ENABLED=true`, then redeploy.
 4. In Platform settings enter the licence reference, enable *Real-money purchases*, and turn *Demo mode* off.
 5. Remove or archive demo lotteries and reset jackpots to the amounts you actually guarantee.
+
+## Installable app and push notifications
+
+- Visitors see a small **Get app** button in the header (Android/Chrome install prompt, or iPhone "Add to Home Screen" steps).
+- After a few seconds, visitors are asked once whether to allow notifications (asked again at most weekly if they choose "Not now").
+- Notifications are sent automatically when a lottery is **published**, a draw's results are **published**, and a Bid Challenge **opens** or is **settled**.
+- To announce an event, go to **Admin → Push notifications → New notification**. Saving sends it immediately.
+- Setup (once): generate a VAPID key pair (`node -e "..."` or any web-push tool), set `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` and `PUSH_DISPATCH_SECRET` in Vercel, then run in the SQL editor:
+  `insert into public.push_config (dispatch_url, dispatch_secret) values ('https://YOUR-SITE/api/push/dispatch', '<PUSH_DISPATCH_SECRET>');`

@@ -11,7 +11,7 @@ import { money } from '@/lib/format';
 export function CartButton() {
   const { items, setOpen } = useCart();
   return (
-    <button type="button" onClick={() => setOpen(true)} className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card hover:border-gold" aria-label={`Open cart, ${items.length} tickets`}>
+    <button type="button" onClick={() => setOpen(true)} className="relative inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-line bg-card hover:border-gold" aria-label={`Open cart, ${items.length} tickets`}>
       <ShoppingBag className="h-[18px] w-[18px]" />
       {items.length > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-navy">{items.length}</span>}
     </button>

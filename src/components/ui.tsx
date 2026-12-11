@@ -36,7 +36,7 @@ export function Badge({ tone = 'neutral', className, children }: { tone?: 'neutr
     demo: 'bg-navy/85 text-gold border-gold border-dashed backdrop-blur',
     navy: 'bg-navy text-white border-navy',
   };
-  return <span className={cn('inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold', tones[tone], className)}>{children}</span>;
+  return <span className={cn('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold sm:px-2.5 sm:text-xs', tones[tone], className)}>{children}</span>;
 }
 
 export function Card({ className, ...props }: ComponentProps<'div'>) {

@@ -83,10 +83,10 @@ export function Hero({ s, mega, lastDraw, upcoming, demo }: { s: S; mega: Lotter
 
 export function LotteryRow({ s, lotteries, demo, fallbackTitle, href }: { s: S; lotteries: Lottery[]; demo: boolean; fallbackTitle: string; href: string }) {
   return (
-    <section className="container py-12">
+    <section className="container py-8 sm:py-12">
       <SectionHeading title={s?.title ?? fallbackTitle} subtitle={s?.subtitle} action={<LinkButton href={s?.cta_href ?? href} variant="outline" size="sm">{s?.cta_label ?? 'View all'}</LinkButton>} />
       {lotteries.length
-        ? <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{lotteries.map((l) => <LotteryCard key={l.id} l={l} demo={demo} />)}</StaggerGrid>
+        ? <StaggerGrid className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">{lotteries.map((l) => <LotteryCard key={l.id} l={l} demo={demo} />)}</StaggerGrid>
         : <EmptyState title="New draws are on the way" body="Check back soon or browse all lotteries." action={<LinkButton href="/lotteries" variant="outline">Browse lotteries</LinkButton>} />}
     </section>
   );
@@ -118,7 +118,7 @@ export function MegaBand({ s, mega, demo }: { s: S; mega: Lottery | null; demo: 
 
 export function BidBand({ s, comps, demo }: { s: S; comps: Competition[]; demo: boolean }) {
   return (
-    <section className="container py-12">
+    <section className="container py-8 sm:py-12">
       <SectionHeading title={s?.title ?? 'Winnet Bid Challenge'} subtitle={s?.subtitle} action={<LinkButton href={s?.cta_href ?? '/bid-challenge'} variant="outline" size="sm">{s?.cta_label ?? 'All challenges'}</LinkButton>} />
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-7">
@@ -185,10 +185,10 @@ export function CashbackBand({ s, campaigns, tiers }: { s: S; campaigns: Cashbac
 
 export function WinnersBand({ s, winners }: { s: S; winners: Winner[] }) {
   return (
-    <section className="container py-12">
+    <section className="container py-8 sm:py-12">
       <SectionHeading title={s?.title ?? 'Recent Winners'} subtitle={s?.subtitle} action={<LinkButton href={s?.cta_href ?? '/winners'} variant="outline" size="sm">{s?.cta_label ?? 'Winner Center'}</LinkButton>} />
       {winners.length
-        ? <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{winners.map((w) => <WinnerCard key={w.id} w={w} />)}</StaggerGrid>
+        ? <StaggerGrid className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{winners.map((w) => <WinnerCard key={w.id} w={w} />)}</StaggerGrid>
         : <EmptyState title="Our first winners will appear here" body="Only verified winners from real, published draws are shown. We never display sample winners." action={<LinkButton href="/results" variant="outline">See draw results</LinkButton>} />}
     </section>
   );
@@ -198,7 +198,7 @@ const STEP_ICONS = [UserPlus, Trophy, Shuffle, ShieldCheck];
 export function HowItWorks({ s }: { s: S }) {
   const steps = ((s?.config as { steps?: { title: string; text: string }[] })?.steps) ?? [];
   return (
-    <section className="container py-12">
+    <section className="container py-8 sm:py-12">
       <SectionHeading title={s?.title ?? 'How Winnet Works'} subtitle={s?.subtitle} />
       <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {steps.map((st, i) => {

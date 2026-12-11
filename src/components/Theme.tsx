@@ -17,7 +17,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     setDark(next);
   };
   return (
-    <button type="button" onClick={toggle} className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-gold ${className}`}
+    <button type="button" onClick={toggle} className={`inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-line bg-card text-ink hover:border-gold ${className}`}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>
       {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
     </button>

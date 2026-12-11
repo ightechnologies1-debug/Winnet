@@ -7,6 +7,7 @@ import { MobileNav } from '@/components/MobileNav';
 import { LinkButton } from '@/components/ui';
 import { NavLinks } from '@/components/NavLinks';
 import { UserMenu } from '@/components/UserMenu';
+import { InstallButton } from '@/components/AppInstall';
 
 export const NAV = [
   { href: '/', label: 'Home' },
@@ -24,10 +25,11 @@ export async function Header() {
   const [{ user, profile, roles }, settings] = await Promise.all([getViewer(), getSettings()]);
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-xl theme-fade">
-      <div className="container flex h-16 items-center gap-4">
+      <div className="container flex h-14 items-center gap-2 sm:h-16 sm:gap-4">
         <Logo name={settings.site_name} />
         <NavLinks items={NAV} className="ml-4 hidden xl:flex" />
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <InstallButton />
           <ThemeToggle />
           <CartButton />
           {user ? (

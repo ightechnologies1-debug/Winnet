@@ -56,7 +56,7 @@ export default async function LotteriesPage({ searchParams }: { searchParams: Pr
         <p className="mt-6 text-sm text-muted" aria-live="polite">{lotteries.length} lotter{lotteries.length === 1 ? 'y' : 'ies'}</p>
         <div className="mt-4">
           {lotteries.length
-            ? <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{lotteries.map((l) => <LotteryCard key={l.id} l={l} demo={settings.demo_mode} />)}</StaggerGrid>
+            ? <StaggerGrid className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">{lotteries.map((l) => <LotteryCard key={l.id} l={l} demo={settings.demo_mode} />)}</StaggerGrid>
             : <EmptyState title="No lotteries match these filters" body="Try another category or clear your search." action={<Link href="/lotteries" className={buttonClass('outline')}>Clear filters</Link>} />}
         </div>
       </div>

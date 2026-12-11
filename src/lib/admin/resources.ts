@@ -247,6 +247,18 @@ export const RESOURCES: ResourceDef[] = [
     ],
   },
   {
+    key: 'notifications', table: 'broadcasts', label: 'Push notifications', singular: 'notification', group: 'Engagement', roles: ['content_manager', 'lottery_manager'],
+    description: 'Saving a new notification sends it immediately to everyone who allowed notifications. New draws, published results and challenges are sent automatically.',
+    list: [{ name: 'title', label: 'Title' }, { name: 'kind', label: 'Type', type: 'status' }, { name: 'sent_count', label: 'Delivered' }, { name: 'sent_at', label: 'Sent', type: 'datetime' }],
+    search: ['title'], order: ['created_at', false], canCreate: true, canDelete: true,
+    fields: [
+      { name: 'title', label: 'Title (max 80 characters)', type: 'text', required: true, full: true, placeholder: 'Weekend jackpot event starts now' },
+      { name: 'body', label: 'Message (max 200 characters)', type: 'textarea', full: true },
+      { name: 'url', label: 'Opens page', type: 'text', default: '/', help: 'A page on this site, starting with / (for example /lotteries).' },
+      { name: 'kind', label: 'Type', type: 'select', options: [['event', 'Event'], ['new_draw', 'New draw'], ['results', 'Results'], ['challenge', 'Challenge']], default: 'event', createOnly: true },
+    ],
+  },
+  {
     key: 'faqs', table: 'faqs', label: 'FAQ', singular: 'question', group: 'Content', roles: ['content_manager'],
     list: [{ name: 'question', label: 'Question' }, { name: 'category', label: 'Category' }, { name: 'is_published', label: 'Published', type: 'boolean' }],
     search: ['question'], order: ['sort_order', true], canCreate: true, canDelete: true,
