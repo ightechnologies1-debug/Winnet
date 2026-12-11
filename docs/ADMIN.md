@@ -76,3 +76,25 @@ countries, and the legal switches.
 - To announce an event, go to **Admin → Push notifications → New notification**. Saving sends it immediately.
 - Setup (once): generate a VAPID key pair (`node -e "..."` or any web-push tool), set `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` and `PUSH_DISPATCH_SECRET` in Vercel, then run in the SQL editor:
   `insert into public.push_config (dispatch_url, dispatch_secret) values ('https://YOUR-SITE/api/push/dispatch', '<PUSH_DISPATCH_SECRET>');`
+
+## Ethiopian payments (ETB)
+
+All prices are in Ethiopian Birr. Payment methods live in **Admin → Payment providers**:
+
+| Key | Type | How it works |
+|---|---|---|
+| `chapa` | Instant | Player pays with Telebirr, CBE Birr, M-Pesa, Amole or card on Chapa's page. Confirmed automatically by signed webhook + re-verification with Chapa. Needs `CHAPA_SECRET_KEY` and `CHAPA_WEBHOOK_SECRET` in Vercel; set the webhook URL in Chapa to `https://YOUR-SITE/api/payments/webhook/chapa`. |
+| `telebirr` | Manual | Player sends money to your Telebirr number, then enters the transaction ID and uploads a screenshot. |
+| `cbe` | Manual | Same, for a Commercial Bank of Ethiopia account. |
+| `bank_transfer` | Manual | Any other bank. |
+
+For manual methods, put the account name and number in the provider's **Public config** JSON, e.g.
+`{"account_name": "Winnet PLC", "account_number": "1000123456789", "bank": "Commercial Bank of Ethiopia", "instructions": "..."}`.
+
+Review receipts in **Admin → Payments → Receipts to review**. Approve only after you see the money in your statement — approving issues the tickets immediately. Rejecting notifies the player.
+
+Every real payment method stays hidden until **both** `REAL_MONEY_ENABLED=true` (Vercel) and the Super Admin real-money switch (with licence reference) are on, and the provider is marked enabled and approved in writing.
+
+## Player reviews
+
+Players write reviews from their dashboard. They arrive in **Admin → Testimonials** unpublished. Tick "verified" only after checking the review is genuine, then publish.

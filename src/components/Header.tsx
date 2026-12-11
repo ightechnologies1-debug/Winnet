@@ -9,7 +9,7 @@ import { NavLinks } from '@/components/NavLinks';
 import { UserMenu } from '@/components/UserMenu';
 import { InstallButton } from '@/components/AppInstall';
 
-export const NAV = [
+export const NAV: { href: string; label: string; wide?: boolean }[] = [
   { href: '/', label: 'Home' },
   { href: '/lotteries', label: 'Lotteries' },
   { href: '/mega-jackpot', label: 'Mega Jackpot' },
@@ -17,9 +17,9 @@ export const NAV = [
   { href: '/cashback', label: 'Cashback' },
   { href: '/rewards', label: 'Rewards' },
   { href: '/winners', label: 'Winners' },
-  { href: '/results', label: 'Results' },
+  { href: '/results', label: 'Results', wide: true },
   { href: '/how-it-works', label: 'How It Works' },
-  { href: '/rules', label: 'Rules' },
+  { href: '/rules', label: 'Rules', wide: true },
 ];
 
 export async function Header() {
